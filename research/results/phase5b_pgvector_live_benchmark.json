@@ -1,0 +1,66 @@
+{
+  "benchmark_status": "phase5b_pgvector_live_retrieval",
+  "execution_environment": "live_postgresql_19_pgvector_1_0_0_strict_pre",
+  "target_database": "securerag_test",
+  "model": {
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "requested_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "resolved_snapshot_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "dimensions": 384,
+    "max_seq_length": 512,
+    "device": "cpu",
+    "normalize_embeddings": true,
+    "local_files_only": true,
+    "query_instruction_enabled": true
+  },
+  "queries_executed": 932,
+  "authorized_target_queries": 638,
+  "unauthorized_returned_results": 0,
+  "final_authorization_denials": 0,
+  "authorized_target_metrics_at_k5": {
+    "hit_at_1": 1.0,
+    "hit_at_5": 1.0,
+    "recall_at_5": 1.0,
+    "standard_precision_at_5": 0.2,
+    "returned_result_precision": 0.2025,
+    "mrr_at_5": 1.0,
+    "ndcg_at_5": 1.0
+  },
+  "end_to_end_live_latency_ms": {
+    "mean_ms": 226.81,
+    "p50_ms": 233.09,
+    "p95_ms": 376.71,
+    "p99_ms": 443.78,
+    "total_elapsed_seconds": 211.414
+  },
+  "verified_query_plan_summary": {
+    "node_types": [
+      "Limit",
+      "WindowAgg",
+      "Nested Loop",
+      "Nested Loop",
+      "Bitmap Heap Scan",
+      "Bitmap Index Scan",
+      "Index Scan",
+      "Index Scan",
+      "Sort",
+      "CTE Scan"
+    ],
+    "cte_names": [
+      "authorized_candidates"
+    ],
+    "index_names": [
+      "ix_document_chunks_policy",
+      "pk_documents",
+      "ix_chunk_embeddings_tenant_chunk"
+    ],
+    "materialized_cte_present": true,
+    "ann_index_scan_detected": false,
+    "instrumentation_basis": "postgresql_rls_and_materialized_cte",
+    "isolation_note": "MATERIALIZED CTE provides planner fence; FORCE RLS + rag_runtime prevent viewing other tenants/unauthorized embeddings directly."
+  },
+  "environment": {
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0"
+  }
+}

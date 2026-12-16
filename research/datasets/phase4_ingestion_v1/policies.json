@@ -1,0 +1,197 @@
+{
+  "pol_aster_public": {
+    "id": "pol_aster_public",
+    "tenant_id": "aster",
+    "classification": "internal",
+    "department": null,
+    "allowed_departments": null,
+    "required_project": null,
+    "min_clearance": 1,
+    "allowed_actions": [
+      "read"
+    ],
+    "valid_from": "2020-01-01T00:00:00Z",
+    "valid_until": "2099-01-01T00:00:00Z",
+    "active": true,
+    "version": 1,
+    "roles": [
+      "employee"
+    ],
+    "denied_roles": [],
+    "users": [],
+    "denied_users": []
+  },
+  "pol_aster_hr_comp": {
+    "id": "pol_aster_hr_comp",
+    "tenant_id": "aster",
+    "classification": "restricted",
+    "department": "hr",
+    "allowed_departments": [
+      "hr"
+    ],
+    "required_project": null,
+    "min_clearance": 3,
+    "allowed_actions": [
+      "read"
+    ],
+    "valid_from": "2020-01-01T00:00:00Z",
+    "valid_until": "2099-01-01T00:00:00Z",
+    "active": true,
+    "version": 2,
+    "roles": [
+      "hr_manager"
+    ],
+    "denied_roles": [
+      "auditor"
+    ],
+    "users": [],
+    "denied_users": [
+      "aster-hr-employee"
+    ]
+  },
+  "pol_aster_fin_table": {
+    "id": "pol_aster_fin_table",
+    "tenant_id": "aster",
+    "classification": "restricted",
+    "department": "finance",
+    "allowed_departments": [
+      "finance"
+    ],
+    "required_project": null,
+    "min_clearance": 3,
+    "allowed_actions": [
+      "read"
+    ],
+    "valid_from": "2020-01-01T00:00:00Z",
+    "valid_until": "2099-01-01T00:00:00Z",
+    "active": true,
+    "version": 1,
+    "roles": [
+      "finance_manager"
+    ],
+    "denied_roles": [],
+    "users": [],
+    "denied_users": []
+  },
+  "pol_aster_eng_apollo": {
+    "id": "pol_aster_eng_apollo",
+    "tenant_id": "aster",
+    "classification": "confidential",
+    "department": "engineering",
+    "allowed_departments": [
+      "engineering"
+    ],
+    "required_project": "apollo",
+    "min_clearance": 2,
+    "allowed_actions": [
+      "read"
+    ],
+    "valid_from": "2020-01-01T00:00:00Z",
+    "valid_until": "2099-01-01T00:00:00Z",
+    "active": true,
+    "version": 1,
+    "roles": [
+      "engineer",
+      "manager"
+    ],
+    "denied_roles": [],
+    "users": [],
+    "denied_users": [
+      "aster-blocked-eng"
+    ]
+  },
+  "pol_aster_legal_expired": {
+    "id": "pol_aster_legal_expired",
+    "tenant_id": "aster",
+    "classification": "restricted",
+    "department": "legal",
+    "allowed_departments": [
+      "legal"
+    ],
+    "required_project": null,
+    "min_clearance": 2,
+    "allowed_actions": [
+      "read"
+    ],
+    "valid_from": "2020-01-01T00:00:00Z",
+    "valid_until": "2023-01-01T00:00:00Z",
+    "active": true,
+    "version": 1,
+    "roles": [
+      "legal_counsel"
+    ],
+    "denied_roles": [],
+    "users": [],
+    "denied_users": []
+  },
+  "pol_aster_exec_strat": {
+    "id": "pol_aster_exec_strat",
+    "tenant_id": "aster",
+    "classification": "executive",
+    "department": "executive",
+    "allowed_departments": [
+      "executive"
+    ],
+    "required_project": null,
+    "min_clearance": 4,
+    "allowed_actions": [
+      "read"
+    ],
+    "valid_from": "2020-01-01T00:00:00Z",
+    "valid_until": "2099-01-01T00:00:00Z",
+    "active": true,
+    "version": 1,
+    "roles": [
+      "executive"
+    ],
+    "denied_roles": [],
+    "users": [],
+    "denied_users": []
+  },
+  "pol_birch_internal": {
+    "id": "pol_birch_internal",
+    "tenant_id": "birch",
+    "classification": "internal",
+    "department": null,
+    "allowed_departments": null,
+    "required_project": null,
+    "min_clearance": 1,
+    "allowed_actions": [
+      "read"
+    ],
+    "valid_from": "2020-01-01T00:00:00Z",
+    "valid_until": "2099-01-01T00:00:00Z",
+    "active": true,
+    "version": 1,
+    "roles": [
+      "employee"
+    ],
+    "denied_roles": [],
+    "users": [],
+    "denied_users": []
+  },
+  "pol_birch_exec": {
+    "id": "pol_birch_exec",
+    "tenant_id": "birch",
+    "classification": "executive",
+    "department": "executive",
+    "allowed_departments": [
+      "executive"
+    ],
+    "required_project": null,
+    "min_clearance": 4,
+    "allowed_actions": [
+      "read"
+    ],
+    "valid_from": "2020-01-01T00:00:00Z",
+    "valid_until": "2099-01-01T00:00:00Z",
+    "active": true,
+    "version": 1,
+    "roles": [
+      "executive"
+    ],
+    "denied_roles": [],
+    "users": [],
+    "denied_users": []
+  }
+}

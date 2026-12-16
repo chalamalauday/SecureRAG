@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=65.5"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "securerag"
+version = "0.1.0"
+description = "SecureRAG: Granularity and Timing in Permission-Aware Retrieval-Augmented Generation"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi==0.109.0",
+    "uvicorn==0.27.0",
+    "PyJWT==2.15.1",
+    "cryptography==46.0.3",
+    "httpx==0.28.1",
+    "psycopg[binary]==3.3.10",
+    "SQLAlchemy==2.0.25",
+    "alembic==1.14.1",
+    "pgvector==0.5.0",
+    "pydantic==2.5.3",
+    "pydantic-settings==2.1.0",
+    "python-dotenv==1.0.1",
+    "PyMuPDF==1.24.5",
+    "pdfplumber==0.11.9",
+    "python-docx==1.2.0",
+    "beautifulsoup4==4.12.3",
+    "python-multipart==0.0.6",
+    "sentence-transformers==3.0.1",
+    "transformers==4.57.6",
+    "torch==2.10.0",
+    "huggingface-hub==0.36.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.0.3",
+    "pytest-cov==7.1.0",
+    "hypothesis==6.152.4",
+    "httpx==0.28.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["."]
+addopts = "-v --strict-markers"
+markers = [
+    "unit: Fast offline unit tests",
+    "property: Hypothesis property-based tests",
+    "security: Security boundary invariant tests",
+    "real_model: Integration tests executing local BAAI/bge-small-en-v1.5 weights",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# B008 is ignored because FastAPI intentionally uses Depends(...) / Query(...) in parameter defaults.
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

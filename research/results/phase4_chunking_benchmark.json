@@ -1,0 +1,72 @@
+{
+  "benchmark_status": "preliminary_controlled_5doc",
+  "dataset_version": "phase4_ingestion_v1",
+  "seed": 20261210,
+  "reference_time": "2026-12-10T00:00:00Z",
+  "document_count": 5,
+  "total_source_tokens": 2517,
+  "chunking_config": {
+    "target_chunk_tokens": 384,
+    "max_chunk_tokens": 512,
+    "min_chunk_tokens": 64,
+    "overlap_tokens": 64,
+    "strategy_version": "phase4-boundary-v1"
+  },
+  "environment": {
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "results": {
+    "fixed_size": {
+      "strategy": "fixed_size",
+      "chunk_count": 9,
+      "avg_chunk_tokens": 308.11,
+      "min_chunk_tokens": 131,
+      "p50_chunk_tokens": 379.0,
+      "p95_chunk_tokens": 384.0,
+      "max_chunk_tokens": 384,
+      "security_boundary_violations": 6,
+      "security_boundary_violation_rate": 0.6667,
+      "unauthorized_overlap_events": 1,
+      "unauthorized_overlap_rate": 0.1111,
+      "source_span_coverage_rate": 1.0,
+      "metadata_completeness_rate": 0.3333,
+      "provenance_correctness_rate": 1.0,
+      "execution_time_ms": 5.585
+    },
+    "structure_aware": {
+      "strategy": "structure_aware",
+      "chunk_count": 10,
+      "avg_chunk_tokens": 274.6,
+      "min_chunk_tokens": 147,
+      "p50_chunk_tokens": 284.5,
+      "p95_chunk_tokens": 379.0,
+      "max_chunk_tokens": 379,
+      "security_boundary_violations": 6,
+      "security_boundary_violation_rate": 0.6,
+      "unauthorized_overlap_events": 4,
+      "unauthorized_overlap_rate": 0.4,
+      "source_span_coverage_rate": 1.0,
+      "metadata_completeness_rate": 0.4,
+      "provenance_correctness_rate": 1.0,
+      "execution_time_ms": 7.971
+    },
+    "permission_aware": {
+      "strategy": "permission_aware",
+      "chunk_count": 12,
+      "avg_chunk_tokens": 209.75,
+      "min_chunk_tokens": 37,
+      "p50_chunk_tokens": 238.0,
+      "p95_chunk_tokens": 272.0,
+      "max_chunk_tokens": 294,
+      "security_boundary_violations": 0,
+      "security_boundary_violation_rate": 0.0,
+      "unauthorized_overlap_events": 0,
+      "unauthorized_overlap_rate": 0.0,
+      "source_span_coverage_rate": 1.0,
+      "metadata_completeness_rate": 1.0,
+      "provenance_correctness_rate": 1.0,
+      "execution_time_ms": 8.535
+    }
+  }
+}

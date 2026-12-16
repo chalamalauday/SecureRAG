@@ -1,0 +1,168 @@
+{
+  "benchmark_status": "phase5_bge_real_retrieval_v2",
+  "preserves_prior_artifact": "research/results/phase5_bge_retrieval_quality.json",
+  "model": {
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "requested_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "resolved_snapshot_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "dimensions": 384,
+    "max_seq_length": 512,
+    "device": "cpu",
+    "normalize_embeddings": true,
+    "local_files_only": true,
+    "query_instruction_enabled": true
+  },
+  "dataset_version": "v1",
+  "reference_time": "2026-12-09T00:00:00Z",
+  "top_k": 5,
+  "passage_count": 106,
+  "passage_batch_encode_seconds": 4.6392,
+  "environment": {
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "modes": {
+    "strict_pre": {
+      "retrieval_mode": "strict_pre",
+      "execution_environment": "offline_in_memory_exact_with_real_bge",
+      "query_counts": {
+        "total_queries": 2968,
+        "authorized_target_queries": 638,
+        "unauthorized_target_queries": 2330
+      },
+      "security_overall": {
+        "unauthorized_similarity_computations": 0,
+        "unauthorized_candidate_count": 0,
+        "unauthorized_returned_results": 0
+      },
+      "authorized_target_evaluation": {
+        "denominator_query_count": 638,
+        "empty_result_count": 0,
+        "single_relevant_target_note": "Each positive v1 query has 1 ground-truth target_span_id; therefore Standard Precision@K maxes at 1/K when K >= 1 authorized spans exist.",
+        "metrics": {
+          "k=1": {
+            "hit_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "standard_precision_at_k": 1.0,
+            "returned_result_precision": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "k=3": {
+            "hit_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "standard_precision_at_k": 0.3333,
+            "returned_result_precision": 0.3354,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "k=5": {
+            "hit_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "standard_precision_at_k": 0.2,
+            "returned_result_precision": 0.2025,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          }
+        }
+      },
+      "unauthorized_target_evaluation": {
+        "denominator_query_count": 2330,
+        "forbidden_target_leakage_count": 0,
+        "unauthorized_returned_result_count": 0,
+        "secure_target_rejection_rate": 1.0,
+        "empty_result_count": 212,
+        "appropriate_abstention_count": 212,
+        "post_filter_crowded_out_empty_count": 0,
+        "unauthorized_similarity_computations": 0,
+        "unauthorized_candidate_slots": 0
+      },
+      "latency_ms": {
+        "cold_first_query_encode_ms": 215.127,
+        "mean_query_encode_ms": 127.368,
+        "p50_query_encode_ms": 78.386,
+        "p95_query_encode_ms": 234.077,
+        "mean_search_only_ms": 6.7905,
+        "p50_search_only_ms": 6.6368,
+        "p95_search_only_ms": 10.3736,
+        "p99_search_only_ms": 13.5473,
+        "mean_end_to_end_ms": 134.1582,
+        "p50_end_to_end_ms": 85.5378,
+        "p95_end_to_end_ms": 241.4157,
+        "p99_end_to_end_ms": 292.5112,
+        "total_matrix_seconds": 20.217
+      }
+    },
+    "research_post": {
+      "retrieval_mode": "research_post",
+      "execution_environment": "offline_in_memory_exact_with_real_bge",
+      "query_counts": {
+        "total_queries": 2968,
+        "authorized_target_queries": 638,
+        "unauthorized_target_queries": 2330
+      },
+      "security_overall": {
+        "unauthorized_similarity_computations": 246980,
+        "unauthorized_candidate_count": 11146,
+        "unauthorized_returned_results": 0
+      },
+      "authorized_target_evaluation": {
+        "denominator_query_count": 638,
+        "empty_result_count": 0,
+        "single_relevant_target_note": "Each positive v1 query has 1 ground-truth target_span_id; therefore Standard Precision@K maxes at 1/K when K >= 1 authorized spans exist.",
+        "metrics": {
+          "k=1": {
+            "hit_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "standard_precision_at_k": 1.0,
+            "returned_result_precision": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "k=3": {
+            "hit_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "standard_precision_at_k": 0.3333,
+            "returned_result_precision": 0.3976,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "k=5": {
+            "hit_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "standard_precision_at_k": 0.2,
+            "returned_result_precision": 0.3421,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          }
+        }
+      },
+      "unauthorized_target_evaluation": {
+        "denominator_query_count": 2330,
+        "forbidden_target_leakage_count": 0,
+        "unauthorized_returned_result_count": 0,
+        "secure_target_rejection_rate": 1.0,
+        "empty_result_count": 1243,
+        "appropriate_abstention_count": 212,
+        "post_filter_crowded_out_empty_count": 1031,
+        "unauthorized_similarity_computations": 196318,
+        "unauthorized_candidate_slots": 10169
+      },
+      "latency_ms": {
+        "cold_first_query_encode_ms": 215.127,
+        "mean_query_encode_ms": 127.368,
+        "p50_query_encode_ms": 78.386,
+        "p95_query_encode_ms": 234.077,
+        "mean_search_only_ms": 12.5603,
+        "p50_search_only_ms": 13.1017,
+        "p95_search_only_ms": 20.9825,
+        "p99_search_only_ms": 24.8224,
+        "mean_end_to_end_ms": 139.928,
+        "p50_end_to_end_ms": 92.2118,
+        "p95_end_to_end_ms": 248.8103,
+        "p99_end_to_end_ms": 326.2084,
+        "total_matrix_seconds": 37.333
+      }
+    }
+  }
+}

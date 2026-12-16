@@ -1,0 +1,101 @@
+{
+  "benchmark_status": "phase5_controlled_5doc_comparison",
+  "dataset_version": "phase4_ingestion_v1",
+  "seed": 20261210,
+  "reference_time": "2026-12-10T00:00:00Z",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "document_count": 5,
+  "total_source_tokens": 2517,
+  "chunking_config": {
+    "target_chunk_tokens": 384,
+    "max_chunk_tokens": 512,
+    "min_chunk_tokens": 64,
+    "overlap_tokens": 64,
+    "strategy_version": "phase5-chunking-eval-v1"
+  },
+  "neural_cache_profile": {
+    "cold_batch_ms": 648.433,
+    "cached_repeat_ms": 141.546,
+    "cache_hits": 1002,
+    "cache_misses": 334
+  },
+  "environment": {
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "results": {
+    "fixed_size": {
+      "strategy": "fixed_size",
+      "chunk_count": 9,
+      "avg_chunk_tokens": 308.11,
+      "min_chunk_tokens": 131,
+      "p50_chunk_tokens": 379.0,
+      "p95_chunk_tokens": 384.0,
+      "max_chunk_tokens": 384,
+      "security_boundary_violations": 6,
+      "security_boundary_violation_rate": 0.6667,
+      "unauthorized_overlap_events": 1,
+      "unauthorized_overlap_rate": 0.1111,
+      "source_span_coverage_rate": 1.0,
+      "metadata_completeness_rate": 0.3333,
+      "provenance_correctness_rate": 1.0,
+      "intra_chunk_semantic_coherence": 0.9754,
+      "execution_time_ms": 2.493
+    },
+    "structure_aware": {
+      "strategy": "structure_aware",
+      "chunk_count": 10,
+      "avg_chunk_tokens": 274.6,
+      "min_chunk_tokens": 147,
+      "p50_chunk_tokens": 284.5,
+      "p95_chunk_tokens": 379.0,
+      "max_chunk_tokens": 379,
+      "security_boundary_violations": 6,
+      "security_boundary_violation_rate": 0.6,
+      "unauthorized_overlap_events": 4,
+      "unauthorized_overlap_rate": 0.4,
+      "source_span_coverage_rate": 1.0,
+      "metadata_completeness_rate": 0.4,
+      "provenance_correctness_rate": 1.0,
+      "intra_chunk_semantic_coherence": 0.9809,
+      "execution_time_ms": 2.157
+    },
+    "permission_aware_lexical": {
+      "strategy": "permission_aware_lexical",
+      "chunk_count": 12,
+      "avg_chunk_tokens": 209.75,
+      "min_chunk_tokens": 37,
+      "p50_chunk_tokens": 238.0,
+      "p95_chunk_tokens": 272.0,
+      "max_chunk_tokens": 294,
+      "security_boundary_violations": 0,
+      "security_boundary_violation_rate": 0.0,
+      "unauthorized_overlap_events": 0,
+      "unauthorized_overlap_rate": 0.0,
+      "source_span_coverage_rate": 1.0,
+      "metadata_completeness_rate": 1.0,
+      "provenance_correctness_rate": 1.0,
+      "intra_chunk_semantic_coherence": 0.9969,
+      "execution_time_ms": 3.259
+    },
+    "permission_aware_neural": {
+      "strategy": "permission_aware_neural",
+      "chunk_count": 12,
+      "avg_chunk_tokens": 209.75,
+      "min_chunk_tokens": 37,
+      "p50_chunk_tokens": 238.0,
+      "p95_chunk_tokens": 272.0,
+      "max_chunk_tokens": 294,
+      "security_boundary_violations": 0,
+      "security_boundary_violation_rate": 0.0,
+      "unauthorized_overlap_events": 0,
+      "unauthorized_overlap_rate": 0.0,
+      "source_span_coverage_rate": 1.0,
+      "metadata_completeness_rate": 1.0,
+      "provenance_correctness_rate": 1.0,
+      "intra_chunk_semantic_coherence": 0.9969,
+      "execution_time_ms": 648.433
+    }
+  }
+}

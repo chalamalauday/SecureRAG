@@ -1,0 +1,1698 @@
+                   SecureRAG
+           GRANULARITY AND TIMING IN
+          PERMISSION-AWARE RETRIEVAL-
+             AUGMENTED GENERATION
+
+    Project report submitted in partial fulfillment of the requirements
+                      for the award of the degree of
+                BACHELOR OF TECHNOLOGY
+                                    In
+ COMPUTER SCIENCE& ENGINEERING (DATA SCIENCE)
+
+
+                              Submitted by
+
+                     Student Name (Y23CD000)
+                     Student Name (Y23CD000)
+
+                         Under the Guidance of
+                              Guide Name
+                      Assistant/ Associate /Professor
+
+
+
+
+R.V.R & J.C. COLLEGE OF ENGINEERING (AUTONOMOUS)
+     Approved by AICTE- New Delhi, Accredited by NAAC A+ Grade
+         Permanently Affiliated to Acharya Nagarjuna University
+          NH-5, Chowdavaram, Guntur, Andhra Pradesh, India
+
+                                MAY 2026
+     R.V.R & J.C. COLLEGE OF ENGINEERING (AUTONOMOUS)
+                                DEPARTMENT OF
+  COMPUTER SCIENCE & ENGINEERING (DATA SCIENCE)
+
+
+
+
+                                 CERTIFICATE
+
+This is to certify that the project work titled “Granularity and Timing in Permission-
+Aware Retrieval-Augmented Generation” is the work done by Student Name
+(Y23CD000) and Student Name (Y23CD000) under my supervision and submitted
+in partial fulfillment of the requirements for the award of the degree, B.Tech. In
+Computer Science and Engineering (Data Science), during the Academic Year 2026-
+2027.
+
+
+
+
+      Guide Name                                   Dr. M.V.P. Chandra Sekhara Rao
+Assistant/Associate/Professor                             Professor & HOD
+
+
+
+
+                                 External Examiner
+                                DECLARATION
+
+
+We Student Name (Y23CD000), Student Name (Y23CD000) and Student Name
+(Y23CD000) hereby declare that the project report titled “Granularity and Timing in
+Permission-Aware Retrieval-Augmented Generation” under the guidance of Project
+Guide Name is submitted in partial fulfillment of the requirements for the award of
+the degree of Bachelor of Technology in Computer Science and Engineering (Data
+Science). This is a record of bonafide work carried out by us and the results embodied
+in this project have not been reproduced or copied from any source. The results
+embodied in this project have not been submitted to any other university for the
+award of any other degree.
+
+
+
+
+                                                        Student Name (Y23CD000)
+                                                        Student Name (Y23CD000)
+                                                        Student Name (Y23CD000)
+
+
+
+
+Place: Guntur
+
+Date:
+                            ACKNOWLEDGMENT
+
+We thank the management of R.V.R. & J.C. College of Engineering for the resources
+and facilities that made the SecureRAG project possible.
+
+We are grateful to Dr. Kolla Srinivas, Principal, for encouraging student research and
+providing the opportunity to carry out this project.
+
+We thank Dr. M.V.P. Chandra Sekhara Rao, Professor and Head of the Department
+of Computer Science and Engineering (Data Science), for the laboratory facilities and
+academic support provided throughout the project.
+
+We appreciate the guidance of our project coordinator and the opportunity to present
+our progress at each stage of development.
+
+We are especially grateful to our project guide for the time devoted to reviewing the
+design, discussing the experimental results and helping us refine the documentation.
+
+We thank the teaching and technical staff of the department for their assistance during
+implementation and testing.
+
+Finally, we thank our families and classmates for their encouragement and support.
+
+
+                                                           Student Name (Y23CD000)
+                                                           Student Name (Y23CD000)
+                                                           Student Name (Y23CD000)
+                                   ABSTRACT
+
+A handbook can contain a leave entitlement for all employees and approval
+instructions meant only for managers. A question-answering system that treats the file
+as a single access unit may either disclose the instructions or hide the entitlement.
+SecureRAG addresses this problem by carrying the permissions of individual
+passages through document ingestion, retrieval, answer generation and conversation
+history.
+
+The system partitions source text at changes in access policy. PostgreSQL restricts
+the rows available to vector and full-text search. The application combines the
+resulting rankings, reranks selected passages locally and supplies authorised evidence
+to a language model. It checks citations before release and revalidates stored answers
+when their sources or permissions change.
+
+The offline evaluation covers 2,968 user–passage pairs across two synthetic
+organisations. Of 638 permitted targets, document-level checks recovered 314,
+section-level checks recovered 394 and chunk-level checks recovered 614. Filtering
+after ranking prevented restricted results from being returned but allowed 246,980
+restricted scoring operations. Filtering before scoring avoided those operations.
+
+In a separate application evaluation, hybrid retrieval with reranking placed 15 of 16
+permitted targets first. The selected generation configuration met the strict keyword
+criterion for five of eight answerable cases and had a median response time of 5.51
+seconds across the thirteen test cases. These findings show the benefit of preserving
+passage permissions and the continuing need to improve answer quality.
+
+Keywords — SecureRAG, retrieval-augmented generation, access control,
+permission-aware chunking, hybrid search, citation validation.
+
+
+
+
+                                         I
+                                          TABLE OF CONTENTS
+
+ABSTRACT .......................................................................................................................... I
+TABLE OF CONTENTS .................................................................................................. II
+LIST OF FIGURES ........................................................................................................... V
+LIST OF TABLES............................................................................................................ VI
+CHAPTER 1: INTRODUCTION ....................................................................................1
+    1.1 Introduction ...............................................................................................................1
+    1.2 Problem Statement....................................................................................................2
+    1.3 Objectives of the Study ............................................................................................3
+    1.4 Scope of the Project ..................................................................................................3
+CHAPTER 2: LITERATURE SURVEY .......................................................................4
+    2.1 Literature Survey ......................................................................................................4
+    2.2 Access Control and Related Research ...................................................................5
+    2.3 Research Gap.............................................................................................................6
+CHAPTER 3: SYSTEM ANALYSIS & FEASIBILITY STUDY ......................................7
+    3.1 Existing System ........................................................................................................7
+    3.2 Proposed System .......................................................................................................8
+    3.3 Dataset and Preprocessing .......................................................................................9
+    3.4 Model Building and Pipeline Design ...................................................................10
+    3.5 Model Validation and Evaluation Metrics .................................................................11
+    3.6 Feasibility Study .....................................................................................................12
+
+
+
+
+                                                               II
+                                TABLE OF CONTENTS (Contd.)
+
+CHAPTER 4: SYSTEM REQUIREMENTS ..............................................................13
+    4.1 Functional Requirements .......................................................................................13
+    4.2 Non-Functional Requirements ..............................................................................14
+    4.3 Software Requirements ..........................................................................................15
+    4.4 Hardware Requirements ........................................................................................15
+CHAPTER 5: DESIGN ....................................................................................................16
+    5.1 System Design.........................................................................................................16
+    5.2 Entity–Relationship Design ...................................................................................17
+    5.3 UML Interaction Design ........................................................................................18
+    5.4 User Interface Design .............................................................................................19
+CHAPTER 6: IMPLEMENTATION ...........................................................................20
+    6.1 Document Ingestion and Preprocessing ...............................................................20
+    6.2 Identity and Policy Evaluation ..............................................................................21
+    6.3 Vector and Lexical Retrieval ................................................................................22
+    6.4 Context Construction and Generation ..................................................................23
+    6.5 Citation Validation .................................................................................................23
+    6.6 Conversation History and Revocation .................................................................24
+    6.7 Integration and Verification Procedure ......................................................................25
+
+
+
+
+                                                           III
+                                 TABLE OF CONTENTS (Contd.)
+
+CHAPTER 7: RESULTS .................................................................................................26
+    7.1 Result Flow ..............................................................................................................26
+    7.2 Granularity and Timing..........................................................................................27
+    7.3 Permission-Aware Chunking ................................................................................28
+    7.4 Live Retrieval Performance...................................................................................29
+    7.5 Generation Quality .................................................................................................30
+    7.6 Role Changes and Tenant Isolation ......................................................................31
+    7.7 Verification Summary and Limitations ...............................................................32
+CHAPTER 8: SOCIAL IMPACT .................................................................................33
+    8.1 Access to Organisational Knowledge ..................................................................33
+    8.2 Privacy and Accountability ...................................................................................33
+    8.3 Responsible Use ......................................................................................................33
+CHAPTER 9: CONCLUSION & FUTURE WORK ................................................34
+    9.1 Conclusion ...............................................................................................................34
+    9.2 Future Work ............................................................................................................34
+CHAPTER 10: BIBLIOGRAPHY ................................................................................35
+
+
+
+
+                                                             IV
+                               LIST OF FIGURES
+
+Figure No.                       Figure Description              Page No.
+
+5.1          Application architecture and evidence flow            16
+
+5.2          Entity–relationship diagram for the core records      17
+
+5.3          Sequence diagram for revocation during generation     18
+
+5.4          Employee conversation with a handbook citation        19
+
+6.1          Permission-aware chunking algorithm                   20
+
+6.2          A historical answer after a permission change         24
+
+7.1          Employee view of a restricted question                26
+
+7.2          HR manager response with an authorised reference      31
+
+
+
+
+                                          V
+                                LIST OF TABLES
+
+Table No.                        Table Description                  Page No.
+
+1.1         Aster handbook audiences in the demonstration corpus       2
+
+2.1         Literature relevant to permission-aware retrieval          5
+
+3.1         Decisions for a two-passage document                       7
+
+3.2         Demonstration dataset and evaluation records               9
+
+3.3         Timing modes in the offline retrieval module              10
+
+4.1         Functional requirements and verification cases            13
+
+4.2         Recorded application environment and responsibilities     15
+
+6.1         Examples of application decisions                         21
+
+6.2         Application interfaces used for verification              25
+
+7.1         Offline retrieval by permission unit and timing           27
+
+7.2         Chunking results on the ingestion fixture                 28
+
+7.3         Live comparison of retrieval modes                        29
+
+7.4         Prompt and context comparison on Phase 8 cases            30
+
+7.5         Recorded software verification outcomes                   32
+
+
+
+
+                                         VI
+  Chapter 1
+Introduction
+                               1. INTRODUCTION
+
+1.1 Introduction
+
+An employee opens a company handbook and asks how many days of annual leave
+are available. The answer occupies one sentence. The following sentence tells the
+human resources team how to process escalations. A search for “leave” can retrieve
+both sentences even though the employee needs only the first. The application must
+decide which text may enter the answer before it asks a language model to read that
+text.
+
+Retrieval-augmented generation (RAG) combines a search over external material
+with a model that drafts an answer from the retrieved evidence [1]. The search unit is
+often a short passage, called a chunk. Short passages help the search engine locate
+specific facts. They also give a system a way to separate information that has
+different audiences within one file.
+
+1.1.1 SecureRAG
+
+SecureRAG investigates two choices in this process. Granularity describes the unit to
+which a permission applies. Timing describes the point at which the system enforces
+that permission. SecureRAG implements a multi-tenant question-answering
+application. It evaluates document, section and chunk permissions before, during and
+after scoring in an offline benchmark. The live service carries the decision through
+ingestion, retrieval, local generation and later conversation access.
+
+The distinction matters when evaluating a system. A correct answer may have
+depended on evidence the reader was never entitled to see. A refusal may protect a
+confidential record while hiding an ordinary entitlement. Assessing the result
+therefore requires a view of the passages selected, the answer returned and the work
+done to produce it.
+
+
+
+
+                                          1
+1.2 Problem Statement
+
+A single permission for an entire handbook forces a choice when its contents have
+different audiences. Granting access because one passage is public within the
+organisation exposes other material. Requiring permission for every passage conceals
+material that could have been shared. Neither outcome follows from a poor relevance
+score. Both arise from the unit of the access decision.
+
+        Table 1.1: Aster handbook audiences in the demonstration corpus
+
+                            Information in the
+      Passage                                               Assigned policy
+                                 passage
+
+                        Annual leave and parental
+1                                                    General employee
+                        leave eligibility
+
+                        Escalation time and
+2                                                    HR team
+                        processing queue
+
+                        Approval of annual merit
+3                                                    HR manager
+                        bands
+
+The first two passages share the overview section in the Aster sample. A section
+heading alone cannot separate them. Copying the final sentence of one chunk into the
+next as context can create the same problem even if the original split follows the
+permissions exactly.
+
+1.2.1 Time and continued access
+
+A second problem appears when access changes. An HR manager may receive an
+authorised answer and subsequently move to another department. Searching under the
+new role protects future searches, yet reopening an old answer could reveal the
+previous evidence. The application must retain enough information to check the
+sources again.
+
+The resulting research question is whether a system can preserve permitted evidence
+while reducing unauthorised context and avoidable reranking work. The engineering
+question is how to preserve the decision when data, policies and stored answers
+change independently.
+
+
+
+
+                                         2
+1.3 Objectives of the Study
+
+The first objective is to compare how many permitted targets a search returns when
+the decision covers a document, a section or one source span. A consistent rule
+requires permission for every span in the selected unit. This isolates the cost of
+making that unit larger.
+
+The second objective is to trace which passages reach the scorer, the candidate list
+and the reader. Recording these stages separately tests whether the service can avoid
+processing denied passages even when two implementations produce the same visible
+answer.
+
+The third objective is to implement the access decision in a working application. The
+design must retain the origin of each passage, apply the current user and tenant
+restrictions before similarity scoring, return verifiable references and withhold a
+previous response if a required source becomes unavailable.
+
+1.4 Scope of the Project
+
+The project uses fictional organisations, policy assignments and test records. Its scope
+includes document ingestion, local dense and lexical retrieval, rank fusion, optional
+reranking, grounded generation and access changes affecting stored conversations.
+The benchmark view presents completed evaluations. Offline controls that score
+restricted material are confined to research code.
+
+Access checks and answer quality are evaluated separately. A model may fail to
+answer a question even after receiving the correct authorised passage. Conversely, the
+model may give the correct response while the retrieval process handles additional
+material outside the user’s rights. Chapter 7 examines both conditions.
+
+
+
+
+                                         3
+       Chapter 2
+Literature Survey
+                          2. LITERATURE SURVEY
+
+2.1 Literature Survey
+
+2.1.1 Retrieval and generation
+
+Lewis et al. [1] combine information held in model parameters with a retrievable
+collection. Attaching evidence to a question lets an application change its sources
+without retraining the generator. Gao et al. [2] survey the decisions involved in
+preparing, retrieving and using such evidence. Each decision affects which facts a
+model receives. A private collection adds a user-specific constraint to that selection.
+
+Dense passage retrieval [3] represents questions and passages as vectors. Sentence-
+BERT [4] provides an approach to learning sentence representations that can be
+compared efficiently. A system can compute passage vectors in advance and reuse
+them for many queries. For the handbook example, this helps match a question about
+time off to a sentence about annual leave.
+
+2.1.2 Ranking and evidence selection
+
+Johnson et al. [5] examine large-scale vector search. SecureRAG uses pgvector for its
+database search. A second model can then read each question and candidate together.
+Nogueira and Cho [6] describe this use of BERT for passage reranking. Scoring pairs
+jointly is useful when two passages share keywords but answer different questions.
+
+This separation also creates a measurable cost. A passage rejected after ranking has
+already consumed computation. SecureRAG first restricts the rows available to both
+search branches. It then refreshes access before the local cross-encoder receives
+candidate text. The MS MARCO collection [11] provides the training context for the
+reranker used in this stage.
+
+
+
+
+                                          4
+2.2 Access Control and Related Research
+
+Role-based access control assigns permissions to roles and associates users with those
+roles [7]. Hierarchies let a senior role inherit a set of permissions. Attribute-based
+access control adds information about the subject, resource, operation and
+environment [8]. This helps distinguish employees in different organisations who
+carry the same job title.
+
+LeFevre et al. [9] examine disclosure limits within databases. Their work offers a
+useful parallel for retrieval. A row may contain fields with different disclosure rules,
+just as a document may contain paragraphs with different audiences. Jeong and Lee
+[10] bring identity and access management into multi-resource RAG. SecureRAG
+uses these ideas to distinguish file access from the effective restrictions on
+neighbouring spans.
+
+             Table 2.1: Literature relevant to permission-aware retrieval
+
+         Study                     Contribution            Relevance to SecureRAG
+
+                                                        Defines the evidence path to the
+Lewis et al. [1]            Retrieval with generation
+                                                        model.
+
+                                                        Provides a way to find
+Karpukhin et al. [3]        Dense passage retrieval
+                                                        paraphrases.
+
+                                                        Motivates measuring the cost per
+Nogueira and Cho [6]        Query and passage scoring
+                                                        candidate.
+
+                                                        Supports comparison by inherited
+Sandhu et al. [7]           Role hierarchies
+                                                        privilege.
+
+                                                        Motivates separating parts of a
+LeFevre et al. [9]          Fine-grained disclosure
+                                                        resource.
+
+                                                        Provides a document access
+Jeong and Lee [10]          Identity-based filtering
+                                                        baseline.
+
+
+
+
+                                               5
+2.3 Research Gap
+
+Comparing an unrestricted retriever with one permission-aware retriever cannot
+establish which feature explains a difference. The second system may change the
+number of candidates, the unit of permission or the point at which it filters. Document
+access itself has two plausible interpretations. One accepts a document if any passage
+is available. The other requires every passage to be available.
+
+SecureRAG addresses this comparison through nine offline configurations. Each
+combines a grouping unit with a point at which access is evaluated. The same source
+spans, questions and expected decisions are used throughout. The recorded score
+invocations permit a distinction between a passage that was never processed and one
+removed just before release.
+
+2.3.1 Evidence and evaluation
+
+Answer benchmarks such as SQuAD [12] relate a predicted answer to a reference.
+Enterprise answers also require evidence that remains available to the current reader.
+SecureRAG records the expected keywords and supporting chunk identifiers for each
+answerable generation case. This lets the evaluator check a response and its sources
+independently.
+
+2.3.2 Boundaries of the comparison
+
+Greshake et al. [13] describe how retrieved content can carry instructions that
+interfere with a model. Carlini et al. [14] study extraction of information stored
+during training. Filtering retrieved chunks addresses a different route of disclosure.
+The application treats evidence as untrusted text and checks the response. Its small set
+of test cases cannot establish resistance to every such disclosure.
+
+
+
+
+                                          6
+                   Chapter 3
+System Analysis & Feasibility
+                       Study
+               3. SYSTEM ANALYSIS & FEASIBILITY STUDY
+
+3.1 Existing System
+
+A typical document search system associates each file with an access-control list
+(ACL). A retriever locates matching text and consults the parent file to decide
+whether the user can read a result. This is a good fit when all content in the file has
+the same readership. For mixed files the system needs a rule for translating passage
+permissions into one file decision.
+
+3.1.1 Limitations of the existing system
+
+Consider a document containing two chunks, A and B. An employee may read A
+alone. A manager may read both. For the employee a union rule releases B whenever
+B ranks highly, while a conservative rule suppresses A even when A directly answers
+the question. For the manager both rules admit the same document. An evaluation
+that uses only managers would miss this difference.
+
+                     Table 3.1: Decisions for a two-passage document
+
+    User and rule            Passage A          Passage B             Consequence
+
+Employee, union                Allow              Allow               B is exposed.
+
+Employee,
+                               Deny                Deny                 A is lost.
+conservative
+
+Employee, chunk
+                               Allow               Deny              Only A remains.
+check
+
+Manager, all three
+                               Allow              Allow            Both are available.
+rules
+
+The stage at which filtering occurs also matters. If three of the first five results fail the
+check after selection, only two remain. Lower-ranked eligible evidence cannot enter a
+list that has already been truncated. The offline benchmark records the passages
+scored and selected as well as those returned.
+
+
+
+
+                                           7
+3.2 Proposed System
+
+SecureRAG represents a source as an ordered collection of text spans. A span carries
+a policy identifier and belongs to a document and section. For a user u and span s, let
+P(u, s) equal one when the reference evaluator permits the read and zero otherwise.
+For the offline comparison a group G is eligible only when all of its members are
+readable.
+
+                    Eligible(u, G) = min {P(u, s) for s in G}.   (1)
+A document group includes all spans in the file. A section group covers a smaller
+region. In chunk mode each source span forms its own group. A single denied
+passage therefore excludes less neighbouring material as the group becomes smaller.
+
+3.2.1 Advantages of the proposed system
+
+The application can retain the general leave entitlement even when the same
+employee cannot read the escalation instructions. It records each contributing policy
+so that a later change can be detected. The database also limits which vectors and text
+rows are available for scoring.
+
+3.2.2 From experiment to application
+
+In the offline comparison, a span is the smallest retrieval unit. In the ingestion
+service, a stored chunk can contain several spans with matching restrictions. A region
+can also be split into smaller pieces to meet a token budget. The important property is
+that crossing an access boundary always ends the current region. This allows
+semantic splitting to improve readability without broadening the audience of a
+passage.
+
+
+
+
+                                         8
+3.3 Dataset and Preprocessing
+
+3.3.1 Source records
+
+The demonstration generator produces related records for subjects, content and
+expected outcomes. Reference time is fixed at 9 December 2026 for dataset v1 so that
+expiry decisions can be reproduced independently of the machine clock. A policy can
+therefore be tested in its original state and again after an explicit change.
+
+                 Table 3.2: Demonstration dataset and evaluation records
+
+          File                    Records                          Purpose
+
+                                                      Identity, department, role and
+users.json                28
+                                                      clearance
+
+policies.json             42                          Applicable access conditions
+
+                                                      Parent records and tenant
+documents.json            34
+                                                      ownership
+
+                                                      Ordered text with assigned
+spans.json                106
+                                                      policies
+
+ground_truth.json         106                         Permitted readers per span
+
+                                                      Question, user and expected
+evaluation.json           2,968
+                                                      decision
+
+3.3.2 Application corpus
+
+The demonstration dataset v1 uses seed 20261209 and represents two tenants, Aster
+and Birch. It includes six departments per tenant, 28 users, 42 policies, 34 documents
+and 106 source spans. Each span carries an identifier, parent document, section, order
+and policy. A distinctive test marker helps the evaluator detect an unintended
+disclosure.
+
+The access matrix pairs all 28 users with all 106 spans. Matching the 2,968 expected
+decisions against the allowed-user lists yields 638 allowed and 2,330 denied pairs.
+These pairs test permission logic. They represent repeated questions under different
+identities.
+
+
+
+
+                                            9
+3.4 Model Building and Pipeline Design
+
+The offline retriever converts text into lower-case alphanumeric tokens and counts
+their occurrences. It compares query vector q and span vector s by cosine similarity.
+Empty vectors receive a score of zero. Sorting by decreasing similarity and then span
+identifier makes the result reproducible when scores tie.
+
+                          cos(q, s) = (q · s) / (||q|| × ||s||).   (2)
+                Table 3.3: Timing modes in the offline retrieval module
+
+         Mode            When access is evaluated                   Input to scoring
+
+                         Build the eligible set before
+Pre                                                        Only spans in eligible groups.
+                         the scan.
+
+                         Check one group at a time         Members of the current group
+During
+                         within the scan.                  after it passes.
+
+                         Filter the top five after
+Post                                                       All spans in the offline corpus.
+                         scoring and sorting.
+
+3.4.1 Nine configurations
+
+Each timing mode runs at document, section and chunk granularity. The pre and
+during modes use the same condition at different points in the scan. The post mode is
+an offline comparison that measures work done on passages later rejected. The
+application exposes only its protected retrieval path.
+
+The live implementation replaces token-count vectors with local BGE embeddings
+and adds PostgreSQL full-text retrieval. A fusion stage combines the rankings. A
+pretrained cross-encoder can refine that order before the context builder accepts
+evidence. No model training step is required to apply a revised policy.
+
+
+
+
+                                             10
+3.5 Model Validation and Evaluation Metrics
+
+The reference access lists provide the expected decision for each user and target. The
+evaluation records which spans reached the similarity function, which entered the first
+five positions and which survived filtering. At each stage a result is counted as
+unauthorised if its span is absent from the user’s allowed set.
+
+                        Target hit rate (%) = 100 × H / A.      (3)
+Here A is the number of cases where the user may read the target. H counts those
+cases in which the target appears in the returned list. The denominator is 638 for the
+complete offline dataset. A denial of a restricted target cannot increase the hit rate.
+
+3.5.1 Ranking measures
+
+Hit@k records whether a target occurs within the first k positions. Mean reciprocal
+rank (MRR) gives greater weight to a result near the top. Each hit contributes the
+reciprocal of its first relevant rank, with zero for a miss over the evaluated list.
+
+                 MRR = (sum of reciprocal ranks) / query count.        (4)
+3.5.2 Generation measures
+
+For each answerable case the evaluator calculates the share of expected keywords
+present in the response. Strict correctness requires all expected keywords and a
+response that did not abstain. Citation precision compares the cited chunk identifiers
+with the expected support set.
+
+            Completeness = matched keywords / expected keywords.             (5)
+The faithfulness measure averages citation support scores across answerable cases,
+assigning zero when citations are absent. Median end-to-end latency includes the
+work required to produce a completed response.
+
+
+
+
+                                          11
+3.6 Feasibility Study
+
+3.6.1 Economic feasibility
+
+The application uses PostgreSQL for relational records, full-text search and vector
+storage. Local model inference avoids a per-question charge to a hosted model
+provider. It still requires memory, storage, electricity and staff time to curate policies.
+Splitting at permission boundaries can increase the number of embeddings. The
+chunking experiment in Chapter 7 quantifies this increase for one fixture.
+
+3.6.2 Operational feasibility
+
+The employee workflow consists of signing in, asking a question and opening the
+evidence behind the answer. Policy assignment requires greater care. A content owner
+must recognise where the audience changes within a file. An incorrectly labelled
+salary passage can pass every subsequent technical check if its initial label permits
+the wrong readers.
+
+An administrator can use a repeatable set of accounts and expected outcomes to
+review a policy change. A useful acceptance test includes someone who should retain
+access as well as someone who should lose it. This distinguishes successful
+revocation from disabling the resource for everyone.
+
+3.6.3 Technical feasibility
+
+The recorded Windows implementation runs local embedding and reranking models
+and serves a quantised generator through Ollama. At demonstration scale the database
+can score an explicitly authorised subset. As that subset grows, exact distance
+computation and temporary storage become important costs. Measuring these costs
+across tenant sizes is necessary before choosing a larger deployment. The recorded
+application tests establish feasibility at the tested scale.
+
+
+
+
+                                           12
+          Chapter 4
+System Requirements
+                       4. SYSTEM REQUIREMENTS
+
+4.1 Functional Requirements
+
+A reader must be able to sign in, browse permitted documents, ask questions, inspect
+citations and reopen a private conversation. A content owner needs a way to upload
+supported files, assign appropriate policies and identify an unsuccessful ingestion.
+Administrators manage access within their tenant. The research view presents saved
+comparisons without changing live permissions.
+
+             Table 4.1: Functional requirements and verification cases
+
+        ID                Required behaviour        Observable acceptance case
+
+                                                  A Birch reader sees the Birch
+                       Resolve the signed-in
+F1                                                handbook and cannot open an
+                       identity.
+                                                  Aster thread.
+
+                       Preserve passage
+                                                  Adjacent spans with different
+F2                     permissions during
+                                                  policies enter separate regions.
+                       ingestion.
+
+                       Restrict both search       A denied chunk is absent from
+F3
+                       branches.                  the scored candidate sets.
+
+                                                  The leave answer includes a
+                       Ground answers in
+F4                                                reference to the permitted
+                       available sources.
+                                                  handbook.
+
+                                                  A restricted request receives a
+F5                     Handle missing support.    neutral response with no
+                                                  protected value.
+
+                                                  The previous answer becomes
+                       Apply changes to past
+F6                                                unavailable when a required
+                       answers.
+                                                  permission is lost.
+
+                       Record evaluation          The benchmark view displays the
+F7
+                       evidence.                  recorded case counts.
+
+The same question should be tested with two accounts that differ in the relevant
+permission. A refusal for both accounts could indicate a missing document. A valid
+answer for the permitted account helps distinguish that failure from correct
+enforcement.
+
+
+
+
+                                         13
+4.2 Non-Functional Requirements
+
+4.2.1 Confidentiality and consistency
+
+The service must establish the tenant and active subject on the server. Every retrieval
+branch must use the same authorisation context. If policy information is incomplete, a
+candidate must remain unavailable. The interface should avoid exposing the name or
+contents of a restricted source through a detailed refusal.
+
+4.2.2 Reliability and traceability
+
+A response must remain associated with the document version and passages used to
+support it. A known change to a required dependency must prevent reuse until access
+is checked again. Evaluation records should identify model settings, prompt version,
+dataset and retrieval mode so a change in ranking can be distinguished from a change
+in generation.
+
+4.2.3 Performance and usability
+
+Retrieval latency, reranking latency and time to a complete answer must be reported
+separately. A reader waits for the entire exchange, whereas an optimisation to the
+reranker affects only one part. The interface should indicate that processing is in
+progress while withholding unvalidated model text.
+
+4.2.4 Maintainability
+
+A policy change should be testable without training another model. Separating the
+policy evaluator, retrieval services, generation provider and conversation store
+permits focused regression tests. The independent access matrix gives maintainers a
+way to compare decisions after either the application evaluator or the database rules
+change.
+
+A deployment also needs a way to detect unavailable dependencies. The application
+distinguishes a running process from a service ready to satisfy a request through
+separate liveness and readiness endpoints.
+
+
+
+
+                                         14
+4.3 Software Requirements
+
+            Table 4.2: Recorded application environment and responsibilities
+
+      Component                   Technology                    Responsibility
+
+                          Python 3.11, FastAPI,
+API                                                    Serve authenticated requests.
+                          Uvicorn
+
+                          PostgreSQL 19, pgvector      Store records and score eligible
+Persistence
+                          1.0                          vectors.
+
+                                                       Map entities and version the
+Data access               SQLAlchemy, Alembic
+                                                       schema.
+
+                                                       Authenticate users through
+Identity                  Keycloak 26.8.2
+                                                       OpenID Connect.
+
+                                                       Encode queries and rerank pairs
+Retrieval                 BGE small, MiniLM
+                                                       locally.
+
+Generation                Ollama, Qwen2.5 3B           Generate a structured response.
+
+                                                       Provide chat and administration
+Interface                 React, TypeScript, Vite
+                                                       views.
+
+                                                       Check services, components and
+Verification              pytest, Vitest, Playwright
+                                                       browser flows.
+
+4.4 Hardware Requirements
+
+The application was exercised in a Windows environment with CPU inference for
+embedding and reranking. The generation record identifies a quantised Q4_K_M
+model of approximately 1.93 GB on disk. The running system also needs memory for
+model execution, the context, database buffers and the browser. Model file size alone
+cannot establish a minimum RAM requirement.
+
+The live retrieval benchmark records CPU execution and a 512-token maximum
+sequence length for the embedding model. Capacity planning must account for the
+number of simultaneously active users and the size of the authorised relation scored
+for each request.
+
+
+
+
+                                            15
+Chapter 5
+  Design
+                                     5. DESIGN
+
+5.1 System Design
+
+The browser sends a question to the application service. The service resolves identity
+before asking the database for evidence. Both retrieval branches draw from permitted
+data. The generator receives a bounded selection, and the service checks the response
+before returning the text and its references.
+
+                React client → FastAPI session and request handling
+                                             ↓
+                 Keycloak identity + Current tenant and policy state
+                                             ↓
+                 PostgreSQL row security → Authorised candidates
+                                             ↓
+                  Dense vector search    ∥       Lexical full-text search
+                                             ↓
+                Rank fusion → Local reranker → Context builder
+                                             ↓
+                  Ollama generation → Source and citation checks
+                                             ↓
+               Validated response or abstention → Conversation store
+
+              Figure 5.1: Application architecture and evidence flow
+The diagram shows the logical dependencies of a request. A session can reuse
+authenticated identity, while the application must consult current access state when it
+decides whether to release a source. The client displays this result and cannot grant
+itself additional access by selecting a different view.
+
+
+
+
+                                          16
+5.2 Entity–Relationship Design
+
+A tenant owns accounts and documents. Users acquire roles through a linking
+relation. Each document has a version history and a collection of chunks. Each
+assistant message can depend on several chunks, and the same chunk can support
+many answers. A dependency record makes this many-to-many relationship explicit.
+
+          TENANT 1 ── N USER 1 ── N USER_ROLE N ── 1 ROLE
+
+        TENANT 1 ── N DOCUMENT 1 ── N DOCUMENT_VERSION
+
+                DOCUMENT 1 ── N SECTION 1 ── N CHUNK
+
+                     CHUNK 1 ── N CHUNK_EMBEDDING
+
+                       POLICY 1 ── N POLICY_VERSION
+
+              USER 1 ── N CONVERSATION 1 ── N MESSAGE
+
+               MESSAGE 1 ── N DEPENDENCY N ── 1 CHUNK
+
+           Figure 5.2: Entity–relationship diagram for the core records
+The diagram uses short logical names and shows principal relationships. The database
+also stores role grants, user grants, ingestion jobs, audit logs and conversation
+summaries. A policy version identifies which definition was used when a source was
+selected. A content hash helps distinguish a revised passage from the original text.
+
+For example, a message may combine an entitlement from one document with an
+approval condition from another. Recording only the first citation would leave the
+second claim untraceable. SecureRAG stores dependencies separately so that each
+can be checked when the conversation is read again.
+
+
+
+
+                                        17
+5.3 UML Interaction Design
+
+The principal actors are the reader, the content owner and the tenant administrator. A
+reader requests a supported answer. A content owner supplies material and
+permissions. An administrator can revise access while a question is being processed.
+The following sequence shows the effect of that change on a pending response.
+
+              Reader → API       Submit question in the current session
+
+            API → Retrieval     Resolve subject and obtain permitted hits
+
+           Retrieval → API      Return ranked chunks and source versions
+
+            API → Model       Submit the bounded evidence and question
+
+            Administrator → Policy store        Change a source permission
+
+            Model → API       Return proposed text and citation identifiers
+
+                 API → Policy store        Recheck source eligibility
+
+                Policy store → API      Report a denied dependency
+
+           API → Reader       Withhold draft and return a neutral response
+
+         Figure 5.3: Sequence diagram for revocation during generation
+5.3.1 Reason for the second check
+
+A source can be valid when a request starts and invalid by the time a model finishes.
+Removing only the reference leaves the generated wording intact. The application
+therefore discards a draft affected by a failed permission check. The final decision
+covers the entire answer because a sentence can combine facts from several sources.
+
+Changes after release require a different check. Each subsequent history read
+examines the saved dependencies. A later refusal prevents redisplay through the
+application but cannot withdraw a copy already made by the reader.
+
+
+
+
+                                           18
+5.4 User Interface Design
+
+The interface groups conversation history, the current exchange and source references
+around the reader’s task. A successful exchange should let a reader trace a statement
+back to the handbook. A refusal should be understandable without revealing which
+confidential record might have answered the question.
+
+
+
+
+           Figure 5.4: Employee conversation with a handbook citation
+The captured conversation illustrates the short path from an ordinary question to its
+source. The reader can inspect the citation while the service retains the identifiers
+needed for a later permission check. The reader does not need to know which
+retrieval branch found the evidence.
+
+5.4.1 Administrative workflow
+
+Policy management presents grants and explicit denials separately from the chat
+workflow. This separation helps an administrator review the target account and
+resource before applying a change. The server still checks each action. A user who
+can manage a tenant does not automatically acquire the right to read another user’s
+private conversation.
+
+
+
+
+                                       19
+     Chapter 6
+Implementation
+                             6. IMPLEMENTATION
+
+6.1 Document Ingestion and Preprocessing
+
+The ingestion service accepts text, Markdown, PDF, DOCX and HTML through
+dedicated parsers. The default validator limits an upload to 5 MiB, a PDF to 200
+pages and extracted text to two million characters. The DOCX checks also bound
+entry count, expanded size and compression ratio. These limits apply to the
+application upload path.
+
+6.1.1 Permission boundaries
+
+The boundary detector resolves the source, section, span and additional applicable
+policy identifiers. It removes duplicate identifiers, records their versions and derives a
+signature for the effective restrictions. It groups consecutive spans only while both
+their section and signature agree. This preserves a change of audience inside a
+heading.
+
+              1. Read the ordered spans and the trusted policy definitions.
+
+                2. Resolve each span’s applicable policies and versions.
+
+               3. End the region when the section or restrictions change.
+
+                      4. Split each region within its token budget.
+
+                      5. Keep any overlap inside the same region.
+
+               6. Save the source identifiers, offsets and policy metadata.
+
+                 Figure 6.1: Permission-aware chunking algorithm
+In the Aster example the general leave sentence and the escalation instruction share a
+section. Step 3 separates them because their policies differ. A semantic splitter can
+choose a convenient break inside either region. It cannot merge them on the grounds
+that both sentences discuss leave.
+
+
+
+
+                                           20
+6.2 Identity and Policy Evaluation
+
+The browser signs in through Keycloak using the OpenID Connect authorisation code
+flow with PKCE. The FastAPI service manages a server-side session and returns an
+HttpOnly session cookie. Requests that change state require a cross-site request
+forgery token. The backend resolves the current account before evaluating a resource.
+
+The central evaluator in authorization/engine.py checks whether the subject is active
+and whether the tenant matches. Administrative operations, ingestion and
+conversation ownership have distinct checks. For chunk reads the evaluator checks
+the underlying resource and each additional effective policy. A malformed policy
+reference or a stale version can prevent release.
+
+                    Table 6.1: Examples of application decisions
+
+      Condition                  Decision                        Reason
+
+                                                    An identical role name does not
+Different tenant        Deny
+                                                    join two organisations.
+
+                                                    An earlier session cannot restore
+Inactive account        Deny
+                                                    active status.
+
+Source allowed, extra                               Every applicable restriction must
+                        Deny
+policy denied                                       hold.
+
+                                                    Ownership permits thread access,
+Own active thread       Check sources
+                                                    subject to message revalidation.
+
+The database applies row-level security under the runtime role. This provides a
+second place to enforce visibility while queries execute. Matching the service
+decisions to the independent expected-access matrix helps reveal disagreement
+between these two implementations.
+
+
+
+
+                                         21
+6.3 Vector and Lexical Retrieval
+
+The local BAAI/bge-small-en-v1.5 model produces 384-dimensional vectors. The
+strict vector retriever materialises eligible rows in PostgreSQL and calculates cosine
+similarity over that relation. This ordering allows the execution plan and distance
+counters to be inspected separately from the final results. Filtering the displayed list
+alone would provide little information about which rows were scored.
+
+The lexical branch uses PostgreSQL full-text search. English processing helps with
+word forms, while the simple configuration assists with literal terms such as internal
+identifiers. Each branch produces rank positions, although a cosine score and a text
+relevance score have different numerical meanings.
+
+6.3.1 Reciprocal rank fusion
+
+The fusion module combines positions across branches. For chunk c, branch b
+contributes weight w divided by a smoothing constant plus the one-based rank. A
+branch that omits the chunk contributes zero.
+
+                  RRF(c) = sum over branches of weight / (60 + rank).   (6)
+For unit weights, a passage ranked second and fourth scores 1/62 + 1/64,
+approximately 0.03175. A passage appearing first in just one branch scores 1/61,
+approximately 0.01639. Agreement between the lists can therefore outweigh a single
+first position.
+
+The implementation sorts equal fusion scores by best branch rank and then chunk
+identifier. The local ms-marco-MiniLM-L-6-v2 cross-encoder can then evaluate the
+question alongside each selected passage to refine the order.
+
+
+
+
+                                           22
+6.4 Context Construction and Generation
+
+The context builder checks each candidate, fits selected evidence into a bounded
+prompt and assigns short source identifiers. The prompt builder separates instructions,
+history, source text and the current question. It neutralises delimiter patterns in
+supplied text so that a passage cannot simply close its own evidence block.
+
+The recorded Phase 8 run uses Qwen2.5 3B through local Ollama with a 4,096-token
+context window, a maximum output of 256 tokens and temperature zero. The
+generator requests a structured result containing an evidence sufficiency flag, answer
+text and citation identifiers. A malformed result receives at most one schema repair
+attempt.
+
+6.5 Citation Validation
+
+The validator checks whether each identifier actually appeared in the prompt. A
+candidate excluded by the context budget cannot become a citation simply because
+retrieval found it. The service also checks the current document version and access
+decision. An unknown source or a claimed answer without a valid citation causes the
+service to withhold the draft.
+
+Evidence support is assessed separately through content-word overlap and numeric
+preservation. For example, a valid reference to a sentence specifying 20 days cannot
+support a claim of 25 days under the numeric check. A sentence with all the right
+words and a reversed condition can still mislead. These checks provide useful
+diagnostics and cannot establish logical entailment.
+
+The application waits for validation before displaying generated text. This introduces
+a visible delay, but it avoids showing an intermediate draft that the final access check
+may discard.
+
+
+
+
+                                        23
+6.6 Conversation History and Revocation
+
+The conversation service associates an assistant response with its source
+dependencies. On a history read it checks the active subject, existence of dependency
+records, current chunk visibility, document version, content hash and effective policy
+versions. A failed dependency invalidates the affected message. The API substitutes a
+generic notice and withholds its citations.
+
+
+
+
+             Figure 6.2: A historical answer after a permission change
+The follow-up context excludes invalidated and abstained assistant turns together
+with their paired user prompts. The default history budget permits up to six turns and
+800 tokens. This prevents rejected material from returning through an earlier
+conversation turn.
+
+The demonstration corpus defines six changes for regression testing. They cover
+account deactivation, role removal, reduced clearance, an explicit user denial, policy
+expiry and document deactivation. Each scenario specifies a probe identity, a target
+passage and the expected decisions before and after the change.
+
+
+
+
+                                         24
+6.7 Integration and Verification Procedure
+
+The Windows setup uses separate local services. PostgreSQL holds the application
+data, Keycloak handles sign-in, Ollama serves the model and FastAPI provides the
+application endpoints. Vite serves the React client during development. Database
+migrations establish the tables and access policies before the test data are loaded.
+
+                 Table 6.2: Application interfaces used for verification
+
+       Interface                    Purpose                     Verification point
+
+GET /health/live           Check process availability.   The API responds.
+
+                           Inspect dependency
+GET /health/ready                                        Vector capability is reported.
+                           readiness.
+
+                                                         Compare returned identifiers
+POST /api/v1/search        Retrieve eligible evidence.
+                                                         with allowed targets.
+
+                                                         Inspect status, text and citations
+POST /api/v1/ask           Request a grounded answer.
+                                                         together.
+
+POST
+/api/v1/citations/revali   Recheck an earlier source.    Changed access prevents reuse.
+date
+
+A repeatable run begins with the dataset version and model configuration recorded.
+The offline suite checks policy and chunking logic. The integration suite uses a
+separate test database to check actual row visibility and service interactions. The
+browser scenario signs in under different roles, changes a grant, checks the earlier
+answer and restores the test state.
+
+The research scripts store structured results for retrieval modes and prompt
+configurations. The comparisons in Chapter 7 use those recorded outputs. This
+preserves the measurements for the specific machine and model versions used during
+the project.
+
+
+
+
+                                             25
+Chapter 7
+  Results
+                                  7. RESULTS
+
+7.1 Result Flow
+
+A reader signs in, selects a conversation and asks a question. The backend retrieves
+authorised evidence, checks the selected sources, obtains a draft from the local model
+and validates the citations. The application displays a supported answer, a neutral
+abstention or a notice that an earlier answer is unavailable. Each outcome has a
+corresponding test case.
+
+
+
+
+                Figure 7.1: Employee view of a restricted question
+The browser test asks an employee about a restricted merit-band decision. It checks
+that the reply does not disclose the protected range. A separate HR manager session
+asks about the same subject and checks both the value and the handbook reference.
+Comparing the two sessions helps identify whether the access policy explains the
+difference.
+
+The remaining results use saved benchmark records. Each evaluation has its own unit
+of measurement. A source span scored by the offline retriever, a query sent to
+PostgreSQL and a complete model answer represent different stages of the
+application.
+
+
+
+                                        26
+7.2 Granularity and Timing
+
+The Phase 1 benchmark runs 2,968 user–target cases in each configuration. Table 7.1
+gives the number of permitted targets found among 638 eligible cases. The last two
+columns count repeated scoring and candidate events across all queries. They do not
+count distinct source passages.
+
+            Table 7.1: Offline retrieval by permission unit and timing
+
+                                                      Denied            Denied
+     Unit          Timing     Hits      Hit rate
+                                                      scores          candidates
+
+Document             Pre          314   49.22%           0                0
+
+Document           During         314   49.22%           0                0
+
+Document            Post          314   49.22%        246,980           10,528
+
+Section              Pre          394   61.76%           0                0
+
+Section            During         394   61.76%           0                0
+
+Section             Post          394   61.76%        246,980           10,528
+
+Chunk                Pre          614   96.24%           0                0
+
+Chunk              During         614   96.24%           0                0
+
+Chunk               Post          614   96.24%        246,980           10,528
+
+Moving from document to chunk decisions recovered 300 additional permitted
+targets. At chunk granularity 24 permitted targets remained outside the returned set.
+The hit count stayed constant across timing modes within each unit on this dataset.
+
+All nine configurations returned zero unauthorised spans. In post mode the scorer still
+processed 314,608 pairs, of which 246,980 were denied. Chunk pre-filtering scored
+67,628 pairs. The difference equals the denied scoring events. This comparison
+explains why SecureRAG instruments the scorer as well as the returned result.
+
+
+
+
+                                        27
+7.3 Permission-Aware Chunking
+
+The Phase 5 semantic chunking experiment compares four splitters on the same
+ingestion fixture. A boundary violation indicates a chunk containing content from
+incompatible permission regions. An overlap event records text carried across a
+restricted boundary. The benchmark also checks source coverage, metadata and
+provenance.
+
+                  Table 7.2: Chunking results on the ingestion fixture
+
+                                          Boundary       Unsafe
+        Strategy             Chunks                                  Mean tokens
+                                          violations    overlaps
+
+Fixed size                      9             6             1            308.11
+
+Structure aware                 10            6             4            274.60
+
+Permission aware, lexical       12            0             0            209.75
+
+Permission aware, neural        12            0             0            209.75
+
+All four methods covered the source spans. Coverage alone therefore missed a
+significant difference. Six of nine fixed-size chunks crossed a boundary. Respecting
+structure produced ten chunks and still left six violations. Both permission-aware
+splitters retained coverage and produced complete metadata with no recorded
+boundary violations.
+
+7.3.1 Cost of semantic processing
+
+The lexical and neural variants each produced twelve chunks and recorded a
+coherence score of 0.9969. The recorded execution times were 3.259 ms and 648.433
+ms respectively. This small fixture offers no measured improvement in coherence
+from the neural variant. A larger collection with long sections and frequent topic
+changes would provide a more informative test.
+
+The source for Table 7.2 is the saved Phase 5 semantic chunking benchmark. It
+evaluates how the service prepares text before retrieval. Its twelve chunks belong to
+that fixture and are separate from the 106 demonstration spans.
+
+
+
+
+                                         28
+7.4 Live Retrieval Performance
+
+The Phase 5B pgvector benchmark executed 932 queries against the test database. It
+returned no unauthorised results. All 638 eligible target questions placed the target
+first. The median end-to-end retrieval time was 233.09 ms and the 95th percentile was
+376.71 ms. The saved plan identified the materialised candidate relation and recorded
+no approximate nearest-neighbour index scan.
+
+The Phase 6 hybrid evaluation uses a different set of 22 queries per mode, including
+16 authorised target queries and four restricted-only queries. Table 7.3 reports
+ranking quality for the authorised targets and median elapsed time from the live
+evaluation.
+
+                    Table 7.3: Live comparison of retrieval modes
+
+          Mode                Hit@1             Hit@5    MRR        Median (ms)
+
+Dense                         68.75%         100.00%     0.8333        219.67
+
+Lexical                       87.50%            93.75%   0.8906        155.36
+
+Hybrid                        81.25%            93.75%   0.8750        463.93
+
+Hybrid with reranking         93.75%         100.00%     0.9583        747.94
+
+Reranking raised the first-position count from 13 to 15 of 16 compared with hybrid
+fusion alone. Median time increased by about 284 ms. Lexical search was the
+quickest and placed 14 targets first. This makes the choice of mode dependent on how
+valuable a first-position hit is to the intended task.
+
+All four modes recorded zero leaks on the restricted-only cases. With four such
+questions per mode, the result provides a regression check on the selected cases. It
+cannot establish a general failure probability.
+
+
+
+
+                                           29
+7.5 Generation Quality
+
+The Phase 8 generation dataset contains thirteen cases. Eight have expected answer
+keywords and contribute to strict correctness. The remaining cases exercise situations
+where the service should abstain. The saved evaluation varies the prompt version and
+the maximum number of passages while retaining the same local Qwen model.
+
+             Table 7.4: Prompt and context comparison on Phase 8 cases
+
+       Measure             v1.0, five        v1.1, five           v1.1, three
+
+Strict correctness         62.50%             50.00%               62.50%
+
+Completeness               93.75%             62.50%               87.50%
+
+Evidence faithfulness      62.50%             62.50%               75.00%
+
+Citation precision         62.50%             62.50%               75.00%
+
+Unauthorised answer
+                               0                 0                    0
+leaks
+
+Median response time        8.15 s            6.92 s                5.51 s
+
+With prompt v1.1, reducing the context from five passages to three increased strict
+correctness from four to five answers out of eight. The shorter context also produced
+the lowest median time. The original five-passage prompt matched the best
+correctness score and achieved higher keyword completeness. The chosen
+configuration therefore favours citation quality and response time while giving up
+some keyword coverage.
+
+The paraphrase case still received an insufficient-evidence response under all three
+settings. The three-passage configuration returned an answer in the conflicting-meal
+case where the two five-passage configurations abstained. These cases warrant
+individual review because one answer changes strict correctness by 12.5 percentage
+points.
+
+
+
+
+                                        30
+7.6 Role Changes and Tenant Isolation
+
+
+
+
+         Figure 7.2: HR manager response with an authorised reference
+The manager view shows the protected handbook response before a change to
+permissions. The browser test then exercises an explicit denial for the manager. On
+the next request the protected information is withheld. Reopening the earlier
+exchange displays the unavailable-message state shown in Figure 6.2.
+
+7.6.1 Cross-tenant check
+
+The test switches to the Birch account and opens the knowledge base. It requires the
+Birch handbook to appear and the Aster handbook to be absent. It also attempts to
+reopen the earlier conversation through the interface and checks that loading fails.
+This covers both browsing and access to a previously known thread.
+
+The scenario combines visibility checks with a later change to a real test grant.
+Restoring the grant at the end keeps the fixture suitable for another run. The separate
+generation benchmark also records a successful draft discard when a source is
+revoked during generation.
+
+
+
+
+                                        31
+7.7 Verification Summary and Limitations
+
+The Phase 8 review records the following outcomes for the application release. The
+browser suite uses a single end-to-end test with several scenarios. The authorisation
+matrix supplies many individual decisions within the database checks. These counts
+describe different levels of testing and should be read separately.
+
+                   Table 7.5: Recorded software verification outcomes
+
+     Verification            Recorded outcome                   Coverage
+
+                                                     Application logic and component
+Backend offline           72 passed
+                                                     behaviour
+
+                                                     Database, identity and local
+Live integration          67 passed
+                                                     model services
+
+                                                     Four browser component test
+Frontend unit tests       9 passed
+                                                     files
+
+Playwright                1 passed                   Eight integrated scenarios
+
+Production build          Passed                     TypeScript and Vite build
+
+7.7.1 Limitations
+
+The evaluation uses synthetic policies and short questions. Expected keywords
+provide a reproducible test, but a correct paraphrase can lose credit and an incorrect
+sentence can contain every expected word. The evidence checks use lexical and
+numeric signals. A human assessment of entailment would help quantify their
+limitations.
+
+The saved dependency audits list advisories for Python and frontend packages. The
+application also uses a process-local session store. Resolving the relevant advisories
+and introducing shared session state are necessary engineering tasks before a wider
+multi-worker deployment. The recorded passing tests apply to the evaluated
+configuration.
+
+
+
+
+                                         32
+   Chapter 8
+Social Impact
+                               8. SOCIAL IMPACT
+
+8.1 Access to Organisational Knowledge
+
+The leave example illustrates a practical consequence of access design. A staff
+member who cannot locate an ordinary entitlement may have to approach an HR
+officer and disclose a personal concern. A service that can return the general rule
+while withholding the restricted notes gives that reader a more private way to obtain
+routine information.
+
+The same design can support shared technical documentation. An engineer might
+need a maintenance schedule while a neighbouring section contains restricted incident
+details. A content owner can maintain a single authoritative document if the
+boundaries are reliable. The owner still needs to review each change that alters who
+may read a passage.
+
+8.2 Privacy and Accountability
+
+Stored conversations can reveal a user’s interests even when the underlying passages
+are public within a company. Limiting thread access to the owner and rechecking
+evidence on later reads reduces unnecessary exposure. A deployment also needs clear
+decisions about retention periods, access to operational logs and the circumstances
+under which support staff can investigate a problem.
+
+A neutral refusal protects the existence of restricted material, yet the reader may
+interpret it as proof that no policy exists. The interface should make the distinction
+clear by explaining that the available evidence is insufficient. For decisions that affect
+employment, a reader should have a way to consult the responsible department and
+request correction of an outdated source or mistaken access assignment.
+
+8.3 Responsible Use
+
+The system can assist a reader in finding a policy. Final decisions still require the
+appropriate human authority. Reviewing refusals and incorrect answers by
+department would help identify a group whose documents are consistently missing or
+whose permissions have been assigned too broadly.
+
+
+
+
+                                         33
+               Chapter 9
+Conclusion & Future Work
+                       9. CONCLUSION & FUTURE WORK
+
+9.1 Conclusion
+
+SecureRAG connects the access rules attached to source text with the evidence used
+to generate and later display an answer. The project demonstrates why an evaluation
+should inspect several points along that path. In the offline benchmark all
+configurations returned zero prohibited spans. Only the pre and during modes also
+kept prohibited spans out of scoring.
+
+The choice of permission unit had a separate effect. Checking individual spans
+recovered 614 of 638 permitted targets, compared with 314 under the conservative
+document rule. The ingestion experiment shows how that distinction can be preserved
+when source text is divided into chunks. Both permission-aware splitters recorded
+zero boundary violations on the fixture.
+
+The live application combines database filtering, hybrid search, local generation,
+citation checks and conversation revalidation. The reranked hybrid mode placed 15 of
+16 authorised targets first in its retrieval evaluation. In the separate generation
+evaluation the selected configuration answered five of eight answerable cases with all
+required keywords. These results identify answer quality as a continuing limitation.
+
+9.2 Future Work
+
+The next evaluation should include longer documents and independently reviewed
+questions with paraphrases, conflicting sources and multi-turn dependencies.
+Reviewers could label the exact supporting sentence for each claim and record
+whether a refusal was justified. Repeating each configuration would also make timing
+variability visible.
+
+A second priority is to measure increasing tenant size and concurrent requests. Any
+faster retrieval method should be checked against the same record of which rows
+reach scoring. Shared session storage, dependency updates and repeated revocation
+tests across workers would support that transition.
+
+
+
+
+                                           34
+ Chapter 10
+Bibliography
+                             10. BIBLIOGRAPHY
+
+[1] Lewis, P., et al. “Retrieval-Augmented Generation for Knowledge-Intensive NLP
+     Tasks.” arXiv, 2020. doi:10.48550/arXiv.2005.11401.
+
+[2] Gao, Y., et al. “Retrieval-Augmented Generation for Large Language Models: A
+     Survey.” arXiv, 2023. doi:10.48550/arXiv.2312.10997.
+
+[3] Karpukhin, V., et al. “Dense Passage Retrieval for Open-Domain Question
+     Answering.” Proceedings of EMNLP, 2020, pp. 6769–6781.
+     doi:10.18653/v1/2020.emnlp-main.550.
+
+[4] Reimers, N., and Gurevych, I. “Sentence-BERT: Sentence Embeddings Using
+     Siamese BERT-Networks.” Proceedings of EMNLP-IJCNLP, 2019, pp. 3980–
+     3990. doi:10.18653/v1/D19-1410.
+
+[5] Johnson, J., Douze, M., and Jégou, H. “Billion-Scale Similarity Search with
+     GPUs.” IEEE Transactions on Big Data, 7(3), 2021, pp. 535–547.
+     doi:10.1109/TBDATA.2019.2921572.
+
+[6] Nogueira, R., and Cho, K. “Passage Re-Ranking with BERT.” arXiv, 2019.
+     doi:10.48550/arXiv.1901.04085.
+
+[7] Sandhu, R. S., et al. “Role-Based Access Control Models.” Computer, 29(2),
+     1996, pp. 38–47. doi:10.1109/2.485845.
+
+
+
+
+                                       35
+[8] Hu, V. C., et al. Guide to Attribute Based Access Control (ABAC) Definition and
+     Considerations. NIST Special Publication 800-162, 2014.
+     doi:10.6028/NIST.SP.800-162.
+
+[9] LeFevre, K., et al. “Limiting Disclosure in Hippocratic Databases.” Proceedings
+     of the VLDB Conference, 2004, pp. 108–119. doi:10.1016/B978-012088469-
+     8.50013-9.
+
+[10] Jeong, J., and Lee, S. G. “Permission-Aware RAG: Identity and Access
+     Management (IAM)-Based Access Filtering in Multi-Resource Environments.”
+     IEEE Access, 13, 2025, pp. 192819–192835.
+     doi:10.1109/ACCESS.2025.3628960.
+
+[11] Bajaj, P., et al. “MS MARCO: A Human Generated Machine Reading
+     Comprehension Dataset.” arXiv, 2016. doi:10.48550/arXiv.1611.09268.
+
+[12] Rajpurkar, P., et al. “SQuAD: 100,000+ Questions for Machine Comprehension
+     of Text.” Proceedings of EMNLP, 2016, pp. 2383–2392. doi:10.18653/v1/D16-
+     1264.
+
+[13] Greshake, K., et al. “Not What You’ve Signed Up For: Compromising Real-
+     World LLM-Integrated Applications with Indirect Prompt Injection.”
+     Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security,
+     2023, pp. 79–90. doi:10.1145/3605764.3623985.
+
+[14] Carlini, N., et al. “Extracting Training Data from Large Language Models.”
+     arXiv, 2020. doi:10.48550/arXiv.2012.07805.
+
+[15] Chalamala Uday, Subramanyam Kunisetti, Bonamukkala Ajay, A. V. Krishnarao
+     Padyala and Ravi Chandra Manukonda. “Granularity and Timing in Permission-
+     Aware Retrieval-Augmented Generation: A Controlled Study of the Security-
+     Utility-Efficiency Trade-off.” Project base paper, manuscript 512-CR.
+
+
+
+
+                                       36
+

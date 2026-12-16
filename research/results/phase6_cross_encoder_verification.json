@@ -1,0 +1,21 @@
+{
+  "model_name": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "resolved_snapshot_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "device": "cpu",
+  "max_length": 512,
+  "batch_size": 16,
+  "local_files_only": true,
+  "python_version": "3.11.9",
+  "load_latency_ms": 311.55,
+  "load_traced_peak_mb": 0.42,
+  "single_pair_latency_ms": 40.71,
+  "batch_20_pairs_latency_ms": 321.15,
+  "max_repeat_logit_diff": 7.2e-07,
+  "sample_logits": {
+    "relevant_leave": 10.1606,
+    "related_pto_rules": -1.554,
+    "unrelated_pgvector": -11.3546,
+    "unrelated_k8s": -11.3744
+  },
+  "scores_are_uncalibrated_logits": true
+}

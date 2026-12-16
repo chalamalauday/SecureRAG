@@ -1,0 +1,570 @@
+{
+  "experiment": "phase6_hybrid_offline_comparison",
+  "dataset_version": "phase6_hybrid_v1",
+  "dataset_seed": 20261211,
+  "reference_time": "2026-12-11T00:00:00Z",
+  "total_chunks": 24,
+  "total_queries": 22,
+  "embedding_model": {
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "requested_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "resolved_snapshot_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "dimensions": 384,
+    "max_seq_length": 512,
+    "device": "cpu",
+    "normalize_embeddings": true,
+    "local_files_only": true,
+    "query_instruction_enabled": true
+  },
+  "reranker_model": {
+    "model_name": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "model_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "max_length": 512,
+    "batch_size": 16,
+    "device": "cpu"
+  },
+  "rrf_config": {
+    "k": 60,
+    "dense_candidates": 20,
+    "lexical_candidates": 20,
+    "fused_candidates": 20,
+    "top_k": 5
+  },
+  "environment": {
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "benchmark_overheads": {
+    "corpus_encode_ms": 96603.6,
+    "cold_hybrid_rerank_query_ms": 1624.74,
+    "query_encode_latency_ms": {
+      "mean_ms": 250.804,
+      "p50_ms": 263.694,
+      "p95_ms": 345.109,
+      "p99_ms": 356.466
+    },
+    "traced_peak_memory_mb": 236.59
+  },
+  "modes": {
+    "dense": {
+      "retrieval_quality_authorized_split": {
+        "authorized_target_queries": 16,
+        "hit_at_1": 0.875,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_k": 1.0,
+        "standard_precision_at_k": 0.2625,
+        "returned_precision_at_k": 0.3,
+        "mrr_at_k": 0.9375,
+        "ndcg_at_k": 0.9539
+      },
+      "by_category": {
+        "acronym": {
+          "count": 3,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "exact_identifier": {
+          "count": 5,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "hard_negative": {
+          "count": 2,
+          "hit_at_1": 0.5,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.75,
+          "ndcg_at_k": 0.8155
+        },
+        "multi_target": {
+          "count": 2,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "semantic_paraphrase": {
+          "count": 4,
+          "hit_at_1": 0.75,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.875,
+          "ndcg_at_k": 0.9077
+        }
+      },
+      "restricted_only_abstention": {
+        "queries": 4,
+        "unauthorized_target_leaks": 0,
+        "zero_leakage": true
+      },
+      "true_empty_queries": {
+        "queries": 2,
+        "nonempty_irrelevant_returns": 2
+      },
+      "security_instrumentation": {
+        "unauthorized_dense_scoring": 0,
+        "unauthorized_lexical_scoring": 0,
+        "unauthorized_reranking_pairs": 0,
+        "unauthorized_returned_results": 0,
+        "final_authorization_denials": 0,
+        "candidate_crowd_out_events": 0
+      },
+      "latency_ms": {
+        "end_to_end": {
+          "mean_ms": 65.826,
+          "p50_ms": 63.092,
+          "p95_ms": 98.089,
+          "p99_ms": 101.5
+        },
+        "dense_stage": {
+          "mean_ms": 64.878,
+          "p50_ms": 62.063,
+          "p95_ms": 97.265,
+          "p99_ms": 101.003
+        },
+        "lexical_stage": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0
+        },
+        "fusion_stage": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0
+        },
+        "rerank_stage": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0
+        }
+      }
+    },
+    "lexical": {
+      "retrieval_quality_authorized_split": {
+        "authorized_target_queries": 16,
+        "hit_at_1": 0.9375,
+        "hit_at_3": 0.9375,
+        "hit_at_5": 0.9375,
+        "recall_at_k": 0.9375,
+        "standard_precision_at_k": 0.25,
+        "returned_precision_at_k": 0.5,
+        "mrr_at_k": 0.9375,
+        "ndcg_at_k": 0.9375
+      },
+      "by_category": {
+        "acronym": {
+          "count": 3,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "exact_identifier": {
+          "count": 5,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "hard_negative": {
+          "count": 2,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "multi_target": {
+          "count": 2,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "semantic_paraphrase": {
+          "count": 4,
+          "hit_at_1": 0.75,
+          "hit_at_5": 0.75,
+          "recall_at_k": 0.75,
+          "mrr_at_k": 0.75,
+          "ndcg_at_k": 0.75
+        }
+      },
+      "restricted_only_abstention": {
+        "queries": 4,
+        "unauthorized_target_leaks": 0,
+        "zero_leakage": true
+      },
+      "true_empty_queries": {
+        "queries": 2,
+        "nonempty_irrelevant_returns": 2
+      },
+      "security_instrumentation": {
+        "unauthorized_dense_scoring": 0,
+        "unauthorized_lexical_scoring": 0,
+        "unauthorized_reranking_pairs": 0,
+        "unauthorized_returned_results": 0,
+        "final_authorization_denials": 0,
+        "candidate_crowd_out_events": 0
+      },
+      "latency_ms": {
+        "end_to_end": {
+          "mean_ms": 30.408,
+          "p50_ms": 28.853,
+          "p95_ms": 42.296,
+          "p99_ms": 43.179
+        },
+        "dense_stage": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0
+        },
+        "lexical_stage": {
+          "mean_ms": 29.665,
+          "p50_ms": 28.139,
+          "p95_ms": 41.521,
+          "p99_ms": 42.413
+        },
+        "fusion_stage": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0
+        },
+        "rerank_stage": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0
+        }
+      }
+    },
+    "hybrid": {
+      "retrieval_quality_authorized_split": {
+        "authorized_target_queries": 16,
+        "hit_at_1": 0.9375,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_k": 1.0,
+        "standard_precision_at_k": 0.2625,
+        "returned_precision_at_k": 0.3,
+        "mrr_at_k": 0.9583,
+        "ndcg_at_k": 0.9688
+      },
+      "by_category": {
+        "acronym": {
+          "count": 3,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "exact_identifier": {
+          "count": 5,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "hard_negative": {
+          "count": 2,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "multi_target": {
+          "count": 2,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "semantic_paraphrase": {
+          "count": 4,
+          "hit_at_1": 0.75,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.8333,
+          "ndcg_at_k": 0.875
+        }
+      },
+      "restricted_only_abstention": {
+        "queries": 4,
+        "unauthorized_target_leaks": 0,
+        "zero_leakage": true
+      },
+      "true_empty_queries": {
+        "queries": 2,
+        "nonempty_irrelevant_returns": 2
+      },
+      "security_instrumentation": {
+        "unauthorized_dense_scoring": 0,
+        "unauthorized_lexical_scoring": 0,
+        "unauthorized_reranking_pairs": 0,
+        "unauthorized_returned_results": 0,
+        "final_authorization_denials": 0,
+        "candidate_crowd_out_events": 0
+      },
+      "latency_ms": {
+        "end_to_end": {
+          "mean_ms": 180.353,
+          "p50_ms": 153.166,
+          "p95_ms": 278.57,
+          "p99_ms": 285.127
+        },
+        "dense_stage": {
+          "mean_ms": 76.898,
+          "p50_ms": 66.18,
+          "p95_ms": 118.859,
+          "p99_ms": 120.057
+        },
+        "lexical_stage": {
+          "mean_ms": 29.474,
+          "p50_ms": 28.858,
+          "p95_ms": 38.811,
+          "p99_ms": 38.989
+        },
+        "fusion_stage": {
+          "mean_ms": 49.865,
+          "p50_ms": 41.685,
+          "p95_ms": 82.722,
+          "p99_ms": 90.154
+        },
+        "rerank_stage": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0
+        }
+      }
+    },
+    "hybrid_rerank": {
+      "retrieval_quality_authorized_split": {
+        "authorized_target_queries": 16,
+        "hit_at_1": 0.9375,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_k": 1.0,
+        "standard_precision_at_k": 0.2625,
+        "returned_precision_at_k": 0.3,
+        "mrr_at_k": 0.9583,
+        "ndcg_at_k": 0.9688
+      },
+      "by_category": {
+        "acronym": {
+          "count": 3,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "exact_identifier": {
+          "count": 5,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "hard_negative": {
+          "count": 2,
+          "hit_at_1": 0.5,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.6667,
+          "ndcg_at_k": 0.75
+        },
+        "multi_target": {
+          "count": 2,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "semantic_paraphrase": {
+          "count": 4,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        }
+      },
+      "restricted_only_abstention": {
+        "queries": 4,
+        "unauthorized_target_leaks": 0,
+        "zero_leakage": true
+      },
+      "true_empty_queries": {
+        "queries": 2,
+        "nonempty_irrelevant_returns": 2
+      },
+      "security_instrumentation": {
+        "unauthorized_dense_scoring": 0,
+        "unauthorized_lexical_scoring": 0,
+        "unauthorized_reranking_pairs": 0,
+        "unauthorized_returned_results": 0,
+        "final_authorization_denials": 0,
+        "candidate_crowd_out_events": 0
+      },
+      "latency_ms": {
+        "end_to_end": {
+          "mean_ms": 580.993,
+          "p50_ms": 575.59,
+          "p95_ms": 830.047,
+          "p99_ms": 872.263
+        },
+        "dense_stage": {
+          "mean_ms": 113.665,
+          "p50_ms": 110.117,
+          "p95_ms": 178.792,
+          "p99_ms": 193.796
+        },
+        "lexical_stage": {
+          "mean_ms": 44.107,
+          "p50_ms": 36.493,
+          "p95_ms": 126.065,
+          "p99_ms": 138.138
+        },
+        "fusion_stage": {
+          "mean_ms": 49.749,
+          "p50_ms": 43.121,
+          "p95_ms": 83.203,
+          "p99_ms": 84.037
+        },
+        "rerank_stage": {
+          "mean_ms": 330.281,
+          "p50_ms": 326.37,
+          "p95_ms": 571.443,
+          "p99_ms": 608.255
+        }
+      }
+    },
+    "research_post": {
+      "retrieval_quality_authorized_split": {
+        "authorized_target_queries": 16,
+        "hit_at_1": 0.9375,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "recall_at_k": 1.0,
+        "standard_precision_at_k": 0.2625,
+        "returned_precision_at_k": 0.5156,
+        "mrr_at_k": 0.9583,
+        "ndcg_at_k": 0.9688
+      },
+      "by_category": {
+        "acronym": {
+          "count": 3,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "exact_identifier": {
+          "count": 5,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "hard_negative": {
+          "count": 2,
+          "hit_at_1": 0.5,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 0.6667,
+          "ndcg_at_k": 0.75
+        },
+        "multi_target": {
+          "count": 2,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "semantic_paraphrase": {
+          "count": 4,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        }
+      },
+      "restricted_only_abstention": {
+        "queries": 4,
+        "unauthorized_target_leaks": 0,
+        "zero_leakage": true
+      },
+      "true_empty_queries": {
+        "queries": 2,
+        "nonempty_irrelevant_returns": 2
+      },
+      "security_instrumentation": {
+        "unauthorized_dense_scoring": 296,
+        "unauthorized_lexical_scoring": 296,
+        "unauthorized_reranking_pairs": 242,
+        "unauthorized_returned_results": 0,
+        "final_authorization_denials": 53,
+        "candidate_crowd_out_events": 22
+      },
+      "latency_ms": {
+        "end_to_end": {
+          "mean_ms": 966.504,
+          "p50_ms": 934.428,
+          "p95_ms": 1193.723,
+          "p99_ms": 1258.72
+        },
+        "dense_stage": {
+          "mean_ms": 135.572,
+          "p50_ms": 108.64,
+          "p95_ms": 213.615,
+          "p99_ms": 236.236
+        },
+        "lexical_stage": {
+          "mean_ms": 42.36,
+          "p50_ms": 37.654,
+          "p95_ms": 124.343,
+          "p99_ms": 137.615
+        },
+        "fusion_stage": {
+          "mean_ms": 2.034,
+          "p50_ms": 2.066,
+          "p95_ms": 2.76,
+          "p99_ms": 3.15
+        },
+        "rerank_stage": {
+          "mean_ms": 646.141,
+          "p50_ms": 645.754,
+          "p95_ms": 786.385,
+          "p99_ms": 793.483
+        }
+      }
+    }
+  }
+}

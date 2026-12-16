@@ -1,0 +1,206 @@
+{
+  "realm": "securerag",
+  "enabled": true,
+  "displayName": "SecureRAG Enterprise OIDC",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": false,
+  "duplicateEmailsAllowed": false,
+  "defaultSignatureAlgorithm": "RS256",
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "realm": [
+      { "name": "employee", "description": "Baseline tenant employee role" },
+      { "name": "engineer", "description": "Engineering department member" },
+      { "name": "manager", "description": "Department manager role" },
+      { "name": "hr_manager", "description": "Human Resources manager" },
+      { "name": "finance_manager", "description": "Finance manager" },
+      { "name": "executive", "description": "Executive leadership" },
+      { "name": "tenant_admin", "description": "Tenant-scoped user/policy administrator" },
+      { "name": "ingestor", "description": "Authorized document ingestion operator" },
+      { "name": "legal_counsel", "description": "Legal counsel" },
+      { "name": "auditor", "description": "Tenant auditor" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "securerag-api",
+      "name": "SecureRAG Resource Server",
+      "enabled": true,
+      "bearerOnly": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    },
+    {
+      "clientId": "securerag-dashboard",
+      "name": "SecureRAG Web PKCE Client",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://127.0.0.1:8000/*",
+        "http://localhost:8000/*",
+        "http://127.0.0.1:5173/*",
+        "http://localhost:5173/*"
+      ],
+      "webOrigins": [
+        "http://127.0.0.1:8000",
+        "http://localhost:8000",
+        "http://127.0.0.1:5173",
+        "http://localhost:5173"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "+"
+      },
+      "protocolMappers": [
+        {
+          "name": "securerag-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "securerag-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "tenant-id-attribute",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "userinfo.token.claim": "true",
+            "user.attribute": "tenant_id",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "claim.name": "tenant_id",
+            "jsonType.label": "String"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "securerag-demo",
+      "name": "SecureRAG Development Demo Switcher Client",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "securerag-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "securerag-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "tenant-id-attribute",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "userinfo.token.claim": "true",
+            "user.attribute": "tenant_id",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "claim.name": "tenant_id",
+            "jsonType.label": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "aster-tenant-admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Aster",
+      "lastName": "Admin",
+      "email": "admin@aster.securerag.local",
+      "attributes": { "tenant_id": ["aster"] },
+      "realmRoles": ["tenant_admin"]
+    },
+    {
+      "username": "aster-hr-manager",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Aster",
+      "lastName": "HR Manager",
+      "email": "hr.manager@aster.securerag.local",
+      "attributes": { "tenant_id": ["aster"] },
+      "realmRoles": ["employee", "hr_manager", "manager"]
+    },
+    {
+      "username": "aster-hr-employee",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Aster",
+      "lastName": "HR Employee",
+      "email": "hr.employee@aster.securerag.local",
+      "attributes": { "tenant_id": ["aster"] },
+      "realmRoles": ["employee"]
+    },
+    {
+      "username": "aster-engineering-engineer",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Aster",
+      "lastName": "Engineer",
+      "email": "engineer@aster.securerag.local",
+      "attributes": { "tenant_id": ["aster"] },
+      "realmRoles": ["employee", "engineer"]
+    },
+    {
+      "username": "aster-engineering-manager",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Aster",
+      "lastName": "Engineering Manager",
+      "email": "eng.manager@aster.securerag.local",
+      "attributes": { "tenant_id": ["aster"] },
+      "realmRoles": ["employee", "manager"]
+    },
+    {
+      "username": "aster-executive-exec",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Aster",
+      "lastName": "Executive",
+      "email": "exec@aster.securerag.local",
+      "attributes": { "tenant_id": ["aster"] },
+      "realmRoles": ["employee", "manager", "executive"]
+    },
+    {
+      "username": "birch-hr-employee",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Birch",
+      "lastName": "HR Employee",
+      "email": "hr.employee@birch.securerag.local",
+      "attributes": { "tenant_id": ["birch"] },
+      "realmRoles": ["employee"]
+    },
+    {
+      "username": "birch-tenant-admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Birch",
+      "lastName": "Admin",
+      "email": "admin@birch.securerag.local",
+      "attributes": { "tenant_id": ["birch"] },
+      "realmRoles": ["tenant_admin"]
+    }
+  ]
+}

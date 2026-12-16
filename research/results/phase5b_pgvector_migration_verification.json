@@ -1,0 +1,180 @@
+{
+  "securerag": {
+    "database": "securerag",
+    "alembic_revisions": [
+      "004_reconcile_phase2b_phase4"
+    ],
+    "pg_extension_vector": [
+      "vector",
+      "1.0.0"
+    ],
+    "vector_dims_probe": 3,
+    "chunk_embeddings_rls_and_owner": [
+      true,
+      true,
+      "rag_owner"
+    ],
+    "chunk_embeddings_policies": [
+      [
+        "chunk_embeddings_ingest_rls",
+        "ALL",
+        [
+          "rag_ingestor"
+        ]
+      ],
+      [
+        "chunk_embeddings_read_rls",
+        "SELECT",
+        [
+          "rag_reader",
+          "rag_runtime"
+        ]
+      ]
+    ],
+    "chunk_embeddings_constraints": [
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_content_hash_len",
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_doc_version_5361",
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_model_nonempty",
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_model_rev_nonempty",
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_vector_dims_384",
+      "fk_chunk_embeddings_chunk",
+      "fk_chunk_embeddings_doc_version",
+      "uq_chunk_embeddings_versioned_identity"
+    ],
+    "runtime_privileges": [
+      "SELECT"
+    ],
+    "ingestor_privileges": [
+      "DELETE",
+      "INSERT",
+      "SELECT",
+      "UPDATE"
+    ],
+    "table_counts": {
+      "users": 28,
+      "policies": 42,
+      "documents": 34,
+      "chunks": 106,
+      "evaluation_queries": 2968
+    }
+  },
+  "securerag_test": {
+    "database": "securerag_test",
+    "alembic_revisions": [
+      "004_reconcile_phase2b_phase4"
+    ],
+    "pg_extension_vector": [
+      "vector",
+      "1.0.0"
+    ],
+    "vector_dims_probe": 3,
+    "chunk_embeddings_rls_and_owner": [
+      true,
+      true,
+      "rag_owner"
+    ],
+    "chunk_embeddings_policies": [
+      [
+        "chunk_embeddings_ingest_rls",
+        "ALL",
+        [
+          "rag_ingestor"
+        ]
+      ],
+      [
+        "chunk_embeddings_read_rls",
+        "SELECT",
+        [
+          "rag_reader",
+          "rag_runtime"
+        ]
+      ]
+    ],
+    "chunk_embeddings_constraints": [
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_content_hash_len",
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_doc_version_5361",
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_model_nonempty",
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_model_rev_nonempty",
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_vector_dims_384",
+      "fk_chunk_embeddings_chunk",
+      "fk_chunk_embeddings_doc_version",
+      "uq_chunk_embeddings_versioned_identity"
+    ],
+    "runtime_privileges": [
+      "SELECT"
+    ],
+    "ingestor_privileges": [
+      "DELETE",
+      "INSERT",
+      "SELECT",
+      "UPDATE"
+    ],
+    "table_counts": {
+      "users": 28,
+      "policies": 42,
+      "documents": 34,
+      "chunks": 106,
+      "evaluation_queries": 2968
+    }
+  },
+  "securerag_fresh_verify": {
+    "database": "securerag_fresh_verify",
+    "alembic_revisions": [
+      "004_reconcile_phase2b_phase4"
+    ],
+    "pg_extension_vector": [
+      "vector",
+      "1.0.0"
+    ],
+    "vector_dims_probe": 3,
+    "chunk_embeddings_rls_and_owner": [
+      true,
+      true,
+      "rag_owner"
+    ],
+    "chunk_embeddings_policies": [
+      [
+        "chunk_embeddings_ingest_rls",
+        "ALL",
+        [
+          "rag_ingestor"
+        ]
+      ],
+      [
+        "chunk_embeddings_read_rls",
+        "SELECT",
+        [
+          "rag_reader",
+          "rag_runtime"
+        ]
+      ]
+    ],
+    "chunk_embeddings_constraints": [
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_content_hash_len",
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_doc_version_5361",
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_model_nonempty",
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_model_rev_nonempty",
+      "ck_chunk_embeddings_ck_chunk_embeddings_emb_vector_dims_384",
+      "fk_chunk_embeddings_chunk",
+      "fk_chunk_embeddings_doc_version",
+      "uq_chunk_embeddings_versioned_identity"
+    ],
+    "runtime_privileges": [
+      "SELECT"
+    ],
+    "ingestor_privileges": [
+      "DELETE",
+      "INSERT",
+      "SELECT",
+      "UPDATE"
+    ],
+    "table_counts": {
+      "users": 0,
+      "policies": 0,
+      "documents": 0,
+      "chunks": 0,
+      "evaluation_queries": 0
+    }
+  },
+  "fresh_verify_db_dropped": true
+}

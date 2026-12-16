@@ -1,0 +1,180 @@
+{
+  "experiment": "phase6_hybrid_live_postgresql19_pgvector1",
+  "database": "securerag_test",
+  "dataset_version": "phase6_hybrid_v1",
+  "total_queries_per_mode": 22,
+  "modes": {
+    "dense": {
+      "authorized_target_queries": 16,
+      "hit_at_1": 0.6875,
+      "hit_at_5": 1.0,
+      "recall_at_k": 1.0,
+      "mrr_at_k": 0.8333,
+      "ndcg_at_k": 0.8688,
+      "restricted_only_leaks": 0,
+      "restricted_only_queries": 4,
+      "sample_query_plan_verified": true,
+      "latency_ms": {
+        "end_to_end": {
+          "mean_ms": 228.692,
+          "p50_ms": 219.666,
+          "p95_ms": 338.14,
+          "p99_ms": 391.838
+        },
+        "dense_stage": {
+          "mean_ms": 223.718,
+          "p50_ms": 214.421,
+          "p95_ms": 332.86,
+          "p99_ms": 387.224
+        },
+        "lexical_stage": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0
+        },
+        "fusion_stage": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0
+        },
+        "rerank_stage": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0
+        }
+      }
+    },
+    "lexical": {
+      "authorized_target_queries": 16,
+      "hit_at_1": 0.875,
+      "hit_at_5": 0.9375,
+      "recall_at_k": 0.9375,
+      "mrr_at_k": 0.8906,
+      "ndcg_at_k": 0.8969,
+      "restricted_only_leaks": 0,
+      "restricted_only_queries": 4,
+      "sample_query_plan_verified": true,
+      "latency_ms": {
+        "end_to_end": {
+          "mean_ms": 160.73,
+          "p50_ms": 155.361,
+          "p95_ms": 195.212,
+          "p99_ms": 338.417
+        },
+        "dense_stage": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0
+        },
+        "lexical_stage": {
+          "mean_ms": 156.342,
+          "p50_ms": 151.194,
+          "p95_ms": 190.789,
+          "p99_ms": 334.527
+        },
+        "fusion_stage": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0
+        },
+        "rerank_stage": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0
+        }
+      }
+    },
+    "hybrid": {
+      "authorized_target_queries": 16,
+      "hit_at_1": 0.8125,
+      "hit_at_5": 0.9375,
+      "recall_at_k": 0.9375,
+      "mrr_at_k": 0.875,
+      "ndcg_at_k": 0.8863,
+      "restricted_only_leaks": 0,
+      "restricted_only_queries": 4,
+      "sample_query_plan_verified": true,
+      "latency_ms": {
+        "end_to_end": {
+          "mean_ms": 475.618,
+          "p50_ms": 463.927,
+          "p95_ms": 555.818,
+          "p99_ms": 810.907
+        },
+        "dense_stage": {
+          "mean_ms": 304.446,
+          "p50_ms": 309.048,
+          "p95_ms": 350.309,
+          "p99_ms": 524.847
+        },
+        "lexical_stage": {
+          "mean_ms": 147.079,
+          "p50_ms": 139.835,
+          "p95_ms": 178.861,
+          "p99_ms": 265.44
+        },
+        "fusion_stage": {
+          "mean_ms": 13.28,
+          "p50_ms": 13.195,
+          "p95_ms": 18.505,
+          "p99_ms": 18.683
+        },
+        "rerank_stage": {
+          "mean_ms": 0.0,
+          "p50_ms": 0.0,
+          "p95_ms": 0.0,
+          "p99_ms": 0.0
+        }
+      }
+    },
+    "hybrid_rerank": {
+      "authorized_target_queries": 16,
+      "hit_at_1": 0.9375,
+      "hit_at_5": 1.0,
+      "recall_at_k": 1.0,
+      "mrr_at_k": 0.9583,
+      "ndcg_at_k": 0.9688,
+      "restricted_only_leaks": 0,
+      "restricted_only_queries": 4,
+      "sample_query_plan_verified": true,
+      "latency_ms": {
+        "end_to_end": {
+          "mean_ms": 756.902,
+          "p50_ms": 747.939,
+          "p95_ms": 888.821,
+          "p99_ms": 1023.886
+        },
+        "dense_stage": {
+          "mean_ms": 263.061,
+          "p50_ms": 249.115,
+          "p95_ms": 306.101,
+          "p99_ms": 460.837
+        },
+        "lexical_stage": {
+          "mean_ms": 169.191,
+          "p50_ms": 161.749,
+          "p95_ms": 220.142,
+          "p99_ms": 269.307
+        },
+        "fusion_stage": {
+          "mean_ms": 16.933,
+          "p50_ms": 18.148,
+          "p95_ms": 20.022,
+          "p99_ms": 20.573
+        },
+        "rerank_stage": {
+          "mean_ms": 290.528,
+          "p50_ms": 296.615,
+          "p95_ms": 367.35,
+          "p99_ms": 371.34
+        }
+      }
+    }
+  }
+}

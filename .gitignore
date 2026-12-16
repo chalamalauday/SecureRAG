@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Secrets & local runtime credentials
+.env
+.env.local
+.demo-credentials.json
+*.pem
+*.key
+
+# Local PostgreSQL / data artifacts
+*.sqlite3
+*.db
+
+# Frontend (Phase 10)
+frontend/node_modules/
+frontend/dist/
+
+# Research large outputs (keep tracked summary tables if desired)
+research/results/*.png

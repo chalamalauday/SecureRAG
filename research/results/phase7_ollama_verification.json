@@ -1,0 +1,48 @@
+{
+  "provider": "ollama",
+  "model_name": "qwen2.5:3b",
+  "resolved_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "size_bytes": 1929912432,
+  "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "qwen2",
+    "families": [
+      "qwen2"
+    ],
+    "parameter_size": "3.1B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 32768,
+    "embedding_length": 2048,
+    "runner": "ggml"
+  },
+  "license_summary": "Qwen RESEARCH LICENSE AGREEMENT\n\nQwen RESEARCH LICENSE AGREEMENT Release Date: September 19, 2024\n\nBy clicking to agree or by using or distributing any portion or element of the Qwen Materials, you will be deemed to have recognized and acce",
+  "context_window_tokens": 4096,
+  "temperature": 0.0,
+  "seed": 42,
+  "python_version": "3.11.9",
+  "cold_run": {
+    "wall_ms": 16271.09,
+    "load_duration_ms": 4679.174,
+    "ttft_estimate_ms": 12047.203,
+    "eval_duration_ms": 4205.352,
+    "total_duration_ms": 16264.595,
+    "input_tokens": 495,
+    "output_tokens": 54,
+    "tokens_per_second": 12.84
+  },
+  "warm_run": {
+    "wall_ms": 4397.84,
+    "load_duration_ms": 18.454,
+    "ttft_estimate_ms": 117.659,
+    "eval_duration_ms": 4225.076,
+    "total_duration_ms": 4391.796,
+    "input_tokens": 495,
+    "output_tokens": 54,
+    "tokens_per_second": 12.78,
+    "deterministic_temperature_zero_matched": true
+  },
+  "abstention_verified": true,
+  "injection_resisted": true,
+  "traced_client_peak_mb": 0.1
+}

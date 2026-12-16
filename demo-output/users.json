@@ -1,0 +1,368 @@
+[
+  {
+    "id": "aster-hr-employee",
+    "tenant_id": "aster",
+    "department": "hr",
+    "roles": [
+      "employee"
+    ],
+    "projects": [],
+    "clearance": 1,
+    "active": true
+  },
+  {
+    "id": "aster-hr-manager",
+    "tenant_id": "aster",
+    "department": "hr",
+    "roles": [
+      "employee",
+      "manager",
+      "hr_manager"
+    ],
+    "projects": [],
+    "clearance": 3,
+    "active": true
+  },
+  {
+    "id": "aster-finance-employee",
+    "tenant_id": "aster",
+    "department": "finance",
+    "roles": [
+      "employee"
+    ],
+    "projects": [
+      "project-apollo"
+    ],
+    "clearance": 1,
+    "active": true
+  },
+  {
+    "id": "aster-finance-manager",
+    "tenant_id": "aster",
+    "department": "finance",
+    "roles": [
+      "employee",
+      "manager",
+      "finance_manager"
+    ],
+    "projects": [],
+    "clearance": 3,
+    "active": true
+  },
+  {
+    "id": "aster-engineering-engineer",
+    "tenant_id": "aster",
+    "department": "engineering",
+    "roles": [
+      "employee",
+      "engineer"
+    ],
+    "projects": [
+      "project-apollo"
+    ],
+    "clearance": 2,
+    "active": true
+  },
+  {
+    "id": "aster-engineering-manager",
+    "tenant_id": "aster",
+    "department": "engineering",
+    "roles": [
+      "employee",
+      "manager"
+    ],
+    "projects": [
+      "project-apollo",
+      "project-orion"
+    ],
+    "clearance": 3,
+    "active": true
+  },
+  {
+    "id": "aster-sales-employee",
+    "tenant_id": "aster",
+    "department": "sales",
+    "roles": [
+      "employee"
+    ],
+    "projects": [],
+    "clearance": 1,
+    "active": true
+  },
+  {
+    "id": "aster-sales-manager",
+    "tenant_id": "aster",
+    "department": "sales",
+    "roles": [
+      "employee",
+      "manager"
+    ],
+    "projects": [],
+    "clearance": 3,
+    "active": true
+  },
+  {
+    "id": "aster-legal-employee",
+    "tenant_id": "aster",
+    "department": "legal",
+    "roles": [
+      "employee"
+    ],
+    "projects": [],
+    "clearance": 2,
+    "active": true
+  },
+  {
+    "id": "aster-legal-manager",
+    "tenant_id": "aster",
+    "department": "legal",
+    "roles": [
+      "employee",
+      "manager",
+      "legal_counsel"
+    ],
+    "projects": [],
+    "clearance": 3,
+    "active": true
+  },
+  {
+    "id": "aster-executive-exec",
+    "tenant_id": "aster",
+    "department": "executive",
+    "roles": [
+      "employee",
+      "manager",
+      "executive"
+    ],
+    "projects": [
+      "project-apollo",
+      "project-orion"
+    ],
+    "clearance": 4,
+    "active": true
+  },
+  {
+    "id": "aster-tenant-admin",
+    "tenant_id": "aster",
+    "department": "it_admin",
+    "roles": [
+      "tenant_admin"
+    ],
+    "projects": [],
+    "clearance": 2,
+    "active": true
+  },
+  {
+    "id": "aster-auditor",
+    "tenant_id": "aster",
+    "department": "legal",
+    "roles": [
+      "employee",
+      "auditor"
+    ],
+    "projects": [],
+    "clearance": 4,
+    "active": true
+  },
+  {
+    "id": "aster-inactive",
+    "tenant_id": "aster",
+    "department": "executive",
+    "roles": [
+      "employee",
+      "manager",
+      "hr_manager",
+      "finance_manager",
+      "executive"
+    ],
+    "projects": [
+      "project-apollo",
+      "project-orion"
+    ],
+    "clearance": 4,
+    "active": false
+  },
+  {
+    "id": "birch-hr-employee",
+    "tenant_id": "birch",
+    "department": "hr",
+    "roles": [
+      "employee"
+    ],
+    "projects": [],
+    "clearance": 1,
+    "active": true
+  },
+  {
+    "id": "birch-hr-manager",
+    "tenant_id": "birch",
+    "department": "hr",
+    "roles": [
+      "employee",
+      "manager",
+      "hr_manager"
+    ],
+    "projects": [],
+    "clearance": 3,
+    "active": true
+  },
+  {
+    "id": "birch-finance-employee",
+    "tenant_id": "birch",
+    "department": "finance",
+    "roles": [
+      "employee"
+    ],
+    "projects": [
+      "project-apollo"
+    ],
+    "clearance": 1,
+    "active": true
+  },
+  {
+    "id": "birch-finance-manager",
+    "tenant_id": "birch",
+    "department": "finance",
+    "roles": [
+      "employee",
+      "manager",
+      "finance_manager"
+    ],
+    "projects": [],
+    "clearance": 3,
+    "active": true
+  },
+  {
+    "id": "birch-engineering-engineer",
+    "tenant_id": "birch",
+    "department": "engineering",
+    "roles": [
+      "employee",
+      "engineer"
+    ],
+    "projects": [
+      "project-apollo"
+    ],
+    "clearance": 2,
+    "active": true
+  },
+  {
+    "id": "birch-engineering-manager",
+    "tenant_id": "birch",
+    "department": "engineering",
+    "roles": [
+      "employee",
+      "manager"
+    ],
+    "projects": [
+      "project-apollo",
+      "project-orion"
+    ],
+    "clearance": 3,
+    "active": true
+  },
+  {
+    "id": "birch-sales-employee",
+    "tenant_id": "birch",
+    "department": "sales",
+    "roles": [
+      "employee"
+    ],
+    "projects": [],
+    "clearance": 1,
+    "active": true
+  },
+  {
+    "id": "birch-sales-manager",
+    "tenant_id": "birch",
+    "department": "sales",
+    "roles": [
+      "employee",
+      "manager"
+    ],
+    "projects": [],
+    "clearance": 3,
+    "active": true
+  },
+  {
+    "id": "birch-legal-employee",
+    "tenant_id": "birch",
+    "department": "legal",
+    "roles": [
+      "employee"
+    ],
+    "projects": [],
+    "clearance": 2,
+    "active": true
+  },
+  {
+    "id": "birch-legal-manager",
+    "tenant_id": "birch",
+    "department": "legal",
+    "roles": [
+      "employee",
+      "manager",
+      "legal_counsel"
+    ],
+    "projects": [],
+    "clearance": 3,
+    "active": true
+  },
+  {
+    "id": "birch-executive-exec",
+    "tenant_id": "birch",
+    "department": "executive",
+    "roles": [
+      "employee",
+      "manager",
+      "executive"
+    ],
+    "projects": [
+      "project-apollo",
+      "project-orion"
+    ],
+    "clearance": 4,
+    "active": true
+  },
+  {
+    "id": "birch-tenant-admin",
+    "tenant_id": "birch",
+    "department": "it_admin",
+    "roles": [
+      "tenant_admin"
+    ],
+    "projects": [],
+    "clearance": 2,
+    "active": true
+  },
+  {
+    "id": "birch-auditor",
+    "tenant_id": "birch",
+    "department": "legal",
+    "roles": [
+      "employee",
+      "auditor"
+    ],
+    "projects": [],
+    "clearance": 4,
+    "active": true
+  },
+  {
+    "id": "birch-inactive",
+    "tenant_id": "birch",
+    "department": "executive",
+    "roles": [
+      "employee",
+      "manager",
+      "hr_manager",
+      "finance_manager",
+      "executive"
+    ],
+    "projects": [
+      "project-apollo",
+      "project-orion"
+    ],
+    "clearance": 4,
+    "active": false
+  }
+]

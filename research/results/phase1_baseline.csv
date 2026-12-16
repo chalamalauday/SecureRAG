@@ -1,0 +1,10 @@
+granularity,timing,queries,unauthorized_scored,total_scored,unauthorized_candidates,total_candidates,unauthorized_returned,total_returned,authorized_target_hit_rate,elapsed_seconds
+document,pre,2968,0,33284,0,12932,0,12932,0.4922,1.909
+document,during,2968,0,33284,0,12932,0,12932,0.4922,1.515
+document,post,2968,246980,314608,10528,14840,0,3142,0.4922,5.055
+section,pre,2968,0,42188,0,12932,0,12932,0.6176,3.583
+section,during,2968,0,42188,0,12932,0,12932,0.6176,4.668
+section,post,2968,246980,314608,10528,14840,0,3424,0.6176,6.558
+chunk,pre,2968,0,67628,0,12932,0,12932,0.9624,5.311
+chunk,during,2968,0,67628,0,12932,0,12932,0.9624,5.983
+chunk,post,2968,246980,314608,10528,14840,0,4312,0.9624,8.268

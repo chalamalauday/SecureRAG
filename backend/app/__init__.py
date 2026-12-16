@@ -1,0 +1,1 @@
+"""Core SecureRAG application package."""

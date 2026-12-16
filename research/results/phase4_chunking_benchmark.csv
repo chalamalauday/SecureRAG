@@ -1,0 +1,4 @@
+strategy,chunk_count,avg_chunk_tokens,min_chunk_tokens,p50_chunk_tokens,p95_chunk_tokens,max_chunk_tokens,security_boundary_violations,security_boundary_violation_rate,unauthorized_overlap_events,unauthorized_overlap_rate,source_span_coverage_rate,metadata_completeness_rate,provenance_correctness_rate,execution_time_ms
+fixed_size,9,308.11,131,379.0,384.0,384,6,0.6667,1,0.1111,1.0,0.3333,1.0,5.585
+structure_aware,10,274.6,147,284.5,379.0,379,6,0.6,4,0.4,1.0,0.4,1.0,7.971
+permission_aware,12,209.75,37,238.0,272.0,294,0,0.0,0,0.0,1.0,1.0,1.0,8.535

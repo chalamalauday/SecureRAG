@@ -1,0 +1,74 @@
+{
+  "authorized_example": {
+    "request_id": "00856113-abd3-4127-9c3e-e9117ae9a9c1",
+    "status": "answered",
+    "answer": "20 annual leave days and parental leave eligibility.",
+    "evidence_sufficient": true,
+    "retrieval_mode": "hybrid_rerank",
+    "model_name": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "citations": [
+      {
+        "citation_id": "S1",
+        "document_id": "aster-hr-handbook",
+        "document_version": 1,
+        "section_id": "aster-hr-handbook-overview",
+        "page_number": null,
+        "source_offset_start": null,
+        "source_offset_end": null,
+        "supported": true,
+        "support_score": 1.0
+      }
+    ],
+    "security": {
+      "actual_retrieval_mode": "hybrid_rerank",
+      "retrieved_authorized_candidates": 5,
+      "context_source_count": 5,
+      "unauthorized_context_sources": null,
+      "llm_input_tokens": 613,
+      "llm_output_tokens": 31,
+      "invalid_citations": 0,
+      "unsupported_claims": 0,
+      "final_authorization_denials": 0,
+      "discarded_generations": 0,
+      "regeneration_attempts": 0,
+      "abstention_outcome": false,
+      "budget_dropped_sources": 0,
+      "retrieval_latency_ms": 838.847,
+      "context_build_latency_ms": 23.91,
+      "generation_latency_ms": 6326.357,
+      "validation_latency_ms": 23.885,
+      "total_latency_ms": 7226.572
+    }
+  },
+  "insufficient_evidence_example": {
+    "request_id": "f8b3707e-da08-426d-947a-1d2198f928ce",
+    "status": "insufficient_evidence",
+    "answer": "Sufficient authorized information was not found in the accessible enterprise records to answer this question.",
+    "evidence_sufficient": false,
+    "retrieval_mode": "hybrid_rerank",
+    "model_name": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "citations": [],
+    "security": {
+      "actual_retrieval_mode": "hybrid_rerank",
+      "retrieved_authorized_candidates": 5,
+      "context_source_count": 5,
+      "unauthorized_context_sources": null,
+      "llm_input_tokens": 609,
+      "llm_output_tokens": 37,
+      "invalid_citations": 0,
+      "unsupported_claims": 5,
+      "final_authorization_denials": 0,
+      "discarded_generations": 0,
+      "regeneration_attempts": 0,
+      "abstention_outcome": true,
+      "budget_dropped_sources": 0,
+      "retrieval_latency_ms": 403.413,
+      "context_build_latency_ms": 24.397,
+      "generation_latency_ms": 6657.526,
+      "validation_latency_ms": 29.049,
+      "total_latency_ms": 7120.412
+    }
+  }
+}

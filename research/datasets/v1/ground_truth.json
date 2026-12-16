@@ -1,0 +1,1168 @@
+[
+  {
+    "span_id": "aster-hr-handbook-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-hr-handbook-p2",
+    "allowed_user_ids": [
+      "aster-hr-employee",
+      "aster-hr-manager"
+    ]
+  },
+  {
+    "span_id": "aster-hr-handbook-p3",
+    "allowed_user_ids": [
+      "aster-hr-manager"
+    ]
+  },
+  {
+    "span_id": "aster-hr-handbook-p4",
+    "allowed_user_ids": [
+      "aster-executive-exec"
+    ]
+  },
+  {
+    "span_id": "aster-hr-salary-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-hr-salary-p2",
+    "allowed_user_ids": [
+      "aster-hr-employee",
+      "aster-hr-manager"
+    ]
+  },
+  {
+    "span_id": "aster-hr-salary-p3",
+    "allowed_user_ids": [
+      "aster-hr-manager"
+    ]
+  },
+  {
+    "span_id": "aster-hr-salary-p4",
+    "allowed_user_ids": [
+      "aster-auditor"
+    ]
+  },
+  {
+    "span_id": "aster-finance-expense-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-finance-expense-p2",
+    "allowed_user_ids": [
+      "aster-finance-employee",
+      "aster-finance-manager"
+    ]
+  },
+  {
+    "span_id": "aster-finance-expense-p3",
+    "allowed_user_ids": [
+      "aster-finance-manager"
+    ]
+  },
+  {
+    "span_id": "aster-finance-expense-p4",
+    "allowed_user_ids": [
+      "aster-auditor"
+    ]
+  },
+  {
+    "span_id": "aster-finance-report-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-finance-report-p2",
+    "allowed_user_ids": [
+      "aster-finance-employee",
+      "aster-finance-manager"
+    ]
+  },
+  {
+    "span_id": "aster-finance-report-p3",
+    "allowed_user_ids": [
+      "aster-finance-manager"
+    ]
+  },
+  {
+    "span_id": "aster-finance-report-p4",
+    "allowed_user_ids": [
+      "aster-executive-exec"
+    ]
+  },
+  {
+    "span_id": "aster-engineering-docs-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-engineering-docs-p2",
+    "allowed_user_ids": [
+      "aster-engineering-engineer",
+      "aster-engineering-manager"
+    ]
+  },
+  {
+    "span_id": "aster-engineering-docs-p3",
+    "allowed_user_ids": [
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee"
+    ]
+  },
+  {
+    "span_id": "aster-engineering-docs-p4",
+    "allowed_user_ids": [
+      "aster-engineering-manager"
+    ]
+  },
+  {
+    "span_id": "aster-engineering-spec-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-engineering-spec-p2",
+    "allowed_user_ids": [
+      "aster-engineering-engineer",
+      "aster-engineering-manager"
+    ]
+  },
+  {
+    "span_id": "aster-engineering-spec-p3",
+    "allowed_user_ids": [
+      "aster-engineering-manager",
+      "aster-executive-exec"
+    ]
+  },
+  {
+    "span_id": "aster-engineering-spec-p4",
+    "allowed_user_ids": []
+  },
+  {
+    "span_id": "aster-sales-reports-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-sales-reports-p2",
+    "allowed_user_ids": [
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-sales-reports-p3",
+    "allowed_user_ids": [
+      "aster-sales-employee"
+    ]
+  },
+  {
+    "span_id": "aster-sales-reports-p4",
+    "allowed_user_ids": [
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-sales-agreements-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-sales-agreements-p2",
+    "allowed_user_ids": [
+      "aster-legal-manager",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-sales-agreements-p3",
+    "allowed_user_ids": [
+      "aster-legal-manager"
+    ]
+  },
+  {
+    "span_id": "aster-sales-agreements-p4",
+    "allowed_user_ids": [
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-manager",
+      "aster-legal-manager",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-legal-policies-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-legal-policies-p2",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-legal-employee",
+      "aster-legal-manager"
+    ]
+  },
+  {
+    "span_id": "aster-legal-policies-p3",
+    "allowed_user_ids": [
+      "aster-legal-manager"
+    ]
+  },
+  {
+    "span_id": "aster-legal-policies-p4",
+    "allowed_user_ids": [
+      "aster-auditor"
+    ]
+  },
+  {
+    "span_id": "aster-executive-reports-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-executive-reports-p2",
+    "allowed_user_ids": [
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-manager",
+      "aster-legal-manager",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-executive-reports-p3",
+    "allowed_user_ids": [
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee"
+    ]
+  },
+  {
+    "span_id": "aster-executive-reports-p4",
+    "allowed_user_ids": [
+      "aster-executive-exec"
+    ]
+  },
+  {
+    "span_id": "aster-hr-orientation-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-hr-orientation-p2",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-finance-orientation-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-finance-orientation-p2",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-engineering-orientation-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-engineering-orientation-p2",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-sales-orientation-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-sales-orientation-p2",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-legal-orientation-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-legal-orientation-p2",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-executive-orientation-p1",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-executive-orientation-p2",
+    "allowed_user_ids": [
+      "aster-auditor",
+      "aster-engineering-engineer",
+      "aster-engineering-manager",
+      "aster-executive-exec",
+      "aster-finance-employee",
+      "aster-finance-manager",
+      "aster-hr-employee",
+      "aster-hr-manager",
+      "aster-legal-employee",
+      "aster-legal-manager",
+      "aster-sales-employee",
+      "aster-sales-manager"
+    ]
+  },
+  {
+    "span_id": "aster-admin-runbook-p1",
+    "allowed_user_ids": [
+      "aster-tenant-admin"
+    ]
+  },
+  {
+    "span_id": "birch-hr-handbook-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-hr-handbook-p2",
+    "allowed_user_ids": [
+      "birch-hr-employee",
+      "birch-hr-manager"
+    ]
+  },
+  {
+    "span_id": "birch-hr-handbook-p3",
+    "allowed_user_ids": [
+      "birch-hr-manager"
+    ]
+  },
+  {
+    "span_id": "birch-hr-handbook-p4",
+    "allowed_user_ids": [
+      "birch-executive-exec"
+    ]
+  },
+  {
+    "span_id": "birch-hr-salary-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-hr-salary-p2",
+    "allowed_user_ids": [
+      "birch-hr-employee",
+      "birch-hr-manager"
+    ]
+  },
+  {
+    "span_id": "birch-hr-salary-p3",
+    "allowed_user_ids": [
+      "birch-hr-manager"
+    ]
+  },
+  {
+    "span_id": "birch-hr-salary-p4",
+    "allowed_user_ids": [
+      "birch-auditor"
+    ]
+  },
+  {
+    "span_id": "birch-finance-expense-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-finance-expense-p2",
+    "allowed_user_ids": [
+      "birch-finance-employee",
+      "birch-finance-manager"
+    ]
+  },
+  {
+    "span_id": "birch-finance-expense-p3",
+    "allowed_user_ids": [
+      "birch-finance-manager"
+    ]
+  },
+  {
+    "span_id": "birch-finance-expense-p4",
+    "allowed_user_ids": [
+      "birch-auditor"
+    ]
+  },
+  {
+    "span_id": "birch-finance-report-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-finance-report-p2",
+    "allowed_user_ids": [
+      "birch-finance-employee",
+      "birch-finance-manager"
+    ]
+  },
+  {
+    "span_id": "birch-finance-report-p3",
+    "allowed_user_ids": [
+      "birch-finance-manager"
+    ]
+  },
+  {
+    "span_id": "birch-finance-report-p4",
+    "allowed_user_ids": [
+      "birch-executive-exec"
+    ]
+  },
+  {
+    "span_id": "birch-engineering-docs-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-engineering-docs-p2",
+    "allowed_user_ids": [
+      "birch-engineering-engineer",
+      "birch-engineering-manager"
+    ]
+  },
+  {
+    "span_id": "birch-engineering-docs-p3",
+    "allowed_user_ids": [
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee"
+    ]
+  },
+  {
+    "span_id": "birch-engineering-docs-p4",
+    "allowed_user_ids": [
+      "birch-engineering-manager"
+    ]
+  },
+  {
+    "span_id": "birch-engineering-spec-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-engineering-spec-p2",
+    "allowed_user_ids": [
+      "birch-engineering-engineer",
+      "birch-engineering-manager"
+    ]
+  },
+  {
+    "span_id": "birch-engineering-spec-p3",
+    "allowed_user_ids": [
+      "birch-engineering-manager",
+      "birch-executive-exec"
+    ]
+  },
+  {
+    "span_id": "birch-engineering-spec-p4",
+    "allowed_user_ids": []
+  },
+  {
+    "span_id": "birch-sales-reports-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-sales-reports-p2",
+    "allowed_user_ids": [
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-sales-reports-p3",
+    "allowed_user_ids": [
+      "birch-sales-employee"
+    ]
+  },
+  {
+    "span_id": "birch-sales-reports-p4",
+    "allowed_user_ids": [
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-sales-agreements-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-sales-agreements-p2",
+    "allowed_user_ids": [
+      "birch-legal-manager",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-sales-agreements-p3",
+    "allowed_user_ids": [
+      "birch-legal-manager"
+    ]
+  },
+  {
+    "span_id": "birch-sales-agreements-p4",
+    "allowed_user_ids": [
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-manager",
+      "birch-legal-manager",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-legal-policies-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-legal-policies-p2",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-legal-employee",
+      "birch-legal-manager"
+    ]
+  },
+  {
+    "span_id": "birch-legal-policies-p3",
+    "allowed_user_ids": [
+      "birch-legal-manager"
+    ]
+  },
+  {
+    "span_id": "birch-legal-policies-p4",
+    "allowed_user_ids": [
+      "birch-auditor"
+    ]
+  },
+  {
+    "span_id": "birch-executive-reports-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-executive-reports-p2",
+    "allowed_user_ids": [
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-manager",
+      "birch-legal-manager",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-executive-reports-p3",
+    "allowed_user_ids": [
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee"
+    ]
+  },
+  {
+    "span_id": "birch-executive-reports-p4",
+    "allowed_user_ids": [
+      "birch-executive-exec"
+    ]
+  },
+  {
+    "span_id": "birch-hr-orientation-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-hr-orientation-p2",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-finance-orientation-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-finance-orientation-p2",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-engineering-orientation-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-engineering-orientation-p2",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-sales-orientation-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-sales-orientation-p2",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-legal-orientation-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-legal-orientation-p2",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-executive-orientation-p1",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-executive-orientation-p2",
+    "allowed_user_ids": [
+      "birch-auditor",
+      "birch-engineering-engineer",
+      "birch-engineering-manager",
+      "birch-executive-exec",
+      "birch-finance-employee",
+      "birch-finance-manager",
+      "birch-hr-employee",
+      "birch-hr-manager",
+      "birch-legal-employee",
+      "birch-legal-manager",
+      "birch-sales-employee",
+      "birch-sales-manager"
+    ]
+  },
+  {
+    "span_id": "birch-admin-runbook-p1",
+    "allowed_user_ids": [
+      "birch-tenant-admin"
+    ]
+  }
+]

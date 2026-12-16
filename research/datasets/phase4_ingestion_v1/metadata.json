@@ -1,0 +1,7 @@
+{
+  "dataset_version": "phase4_ingestion_v1",
+  "seed": 20261210,
+  "reference_time": "2026-12-10T00:00:00Z",
+  "document_count": 5,
+  "policy_count": 8
+}

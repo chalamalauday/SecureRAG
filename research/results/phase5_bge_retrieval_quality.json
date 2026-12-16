@@ -1,0 +1,109 @@
+{
+  "benchmark_status": "phase5_bge_real_retrieval_v1",
+  "model": {
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "requested_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "resolved_snapshot_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "dimensions": 384,
+    "max_seq_length": 512,
+    "device": "cpu",
+    "normalize_embeddings": true,
+    "local_files_only": true,
+    "query_instruction_enabled": true
+  },
+  "dataset_version": "v1",
+  "reference_time": "2026-12-09T00:00:00Z",
+  "top_k": 5,
+  "passage_count": 106,
+  "passage_batch_encode_seconds": 3.2179,
+  "environment": {
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "modes": {
+    "strict_pre": {
+      "retrieval_mode": "strict_pre",
+      "total_queries": 2968,
+      "positive_queries": 638,
+      "negative_queries": 2330,
+      "unauthorized_scoring_count": 0,
+      "unauthorized_candidate_count": 0,
+      "unauthorized_returned_count": 0,
+      "ranking_metrics": {
+        "k=1": {
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "k=3": {
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3354,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "k=5": {
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2025,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        }
+      },
+      "missed_sample_count": 0,
+      "missed_samples": [],
+      "latency_ms": {
+        "mean_query_encode_ms": 137.912,
+        "mean_search_exec_ms": 6.7624,
+        "mean_end_to_end_est_ms": 144.674,
+        "p95_search_exec_ms": 10.578,
+        "p99_search_exec_ms": 12.8548,
+        "total_matrix_seconds": 20.137
+      }
+    },
+    "research_post": {
+      "retrieval_mode": "research_post",
+      "total_queries": 2968,
+      "positive_queries": 638,
+      "negative_queries": 2330,
+      "unauthorized_scoring_count": 246980,
+      "unauthorized_candidate_count": 11146,
+      "unauthorized_returned_count": 0,
+      "ranking_metrics": {
+        "k=1": {
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "k=3": {
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3976,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "k=5": {
+          "hit_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3421,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        }
+      },
+      "missed_sample_count": 0,
+      "missed_samples": [],
+      "latency_ms": {
+        "mean_query_encode_ms": 137.912,
+        "mean_search_exec_ms": 16.8443,
+        "mean_end_to_end_est_ms": 154.756,
+        "p95_search_exec_ms": 22.7935,
+        "p99_search_exec_ms": 29.924,
+        "total_matrix_seconds": 50.052
+      }
+    }
+  }
+}

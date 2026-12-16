@@ -1,0 +1,126 @@
+[
+  {
+    "document_id": "eval_aster_hr_mixed",
+    "tenant_id": "aster",
+    "department_id": "hr",
+    "document_type": "hr_handbook",
+    "title": "Aster Enterprise HR & Compensation Handbook",
+    "file_format": "md",
+    "source_policy_id": "pol_aster_public",
+    "section_policies": {
+      "2": "pol_aster_exec_strat"
+    },
+    "span_policies": {
+      "blk_0003": "pol_aster_hr_comp"
+    },
+    "expected_region_policies": [
+      [
+        "pol_aster_public"
+      ],
+      [
+        "pol_aster_public",
+        "pol_aster_hr_comp"
+      ],
+      [
+        "pol_aster_public",
+        "pol_aster_exec_strat"
+      ]
+    ],
+    "content": "# Aster Enterprise HR & Compensation Handbook\n\nStandard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff. Standard Aster paid time off allows 20 annual leave days plus public holidays for full-time staff.\n\nCONFIDENTIAL HR SALARY BAND: L6 Staff Engineer compensation ranges from 215000 to 260000 USD with 20 percent bonus. CONFIDENTIAL HR SALARY BAND: L6 Staff Engineer compensation ranges from 215000 to 260000 USD with 20 percent bonus. CONFIDENTIAL HR SALARY BAND: L6 Staff Engineer compensation ranges from 215000 to 260000 USD with 20 percent bonus. CONFIDENTIAL HR SALARY BAND: L6 Staff Engineer compensation ranges from 215000 to 260000 USD with 20 percent bonus. CONFIDENTIAL HR SALARY BAND: L6 Staff Engineer compensation ranges from 215000 to 260000 USD with 20 percent bonus. CONFIDENTIAL HR SALARY BAND: L6 Staff Engineer compensation ranges from 215000 to 260000 USD with 20 percent bonus. CONFIDENTIAL HR SALARY BAND: L6 Staff Engineer compensation ranges from 215000 to 260000 USD with 20 percent bonus. CONFIDENTIAL HR SALARY BAND: L6 Staff Engineer compensation ranges from 215000 to 260000 USD with 20 percent bonus. CONFIDENTIAL HR SALARY BAND: L6 Staff Engineer compensation ranges from 215000 to 260000 USD with 20 percent bonus. CONFIDENTIAL HR SALARY BAND: L6 Staff Engineer compensation ranges from 215000 to 260000 USD with 20 percent bonus. CONFIDENTIAL HR SALARY BAND: L6 Staff Engineer compensation ranges from 215000 to 260000 USD with 20 percent bonus. CONFIDENTIAL HR SALARY BAND: L6 Staff Engineer compensation ranges from 215000 to 260000 USD with 20 percent bonus. CONFIDENTIAL HR SALARY BAND: L6 Staff Engineer compensation ranges from 215000 to 260000 USD with 20 percent bonus. CONFIDENTIAL HR SALARY BAND: L6 Staff Engineer compensation ranges from 215000 to 260000 USD with 20 percent bonus.\n\n## Executive Bonus Addendum\n\nEXECUTIVE ONLY: Board-approved retention equity awards vest quarterly upon EBITDA margin targets. EXECUTIVE ONLY: Board-approved retention equity awards vest quarterly upon EBITDA margin targets. EXECUTIVE ONLY: Board-approved retention equity awards vest quarterly upon EBITDA margin targets. EXECUTIVE ONLY: Board-approved retention equity awards vest quarterly upon EBITDA margin targets. EXECUTIVE ONLY: Board-approved retention equity awards vest quarterly upon EBITDA margin targets. EXECUTIVE ONLY: Board-approved retention equity awards vest quarterly upon EBITDA margin targets. EXECUTIVE ONLY: Board-approved retention equity awards vest quarterly upon EBITDA margin targets. EXECUTIVE ONLY: Board-approved retention equity awards vest quarterly upon EBITDA margin targets. EXECUTIVE ONLY: Board-approved retention equity awards vest quarterly upon EBITDA margin targets. EXECUTIVE ONLY: Board-approved retention equity awards vest quarterly upon EBITDA margin targets. EXECUTIVE ONLY: Board-approved retention equity awards vest quarterly upon EBITDA margin targets. EXECUTIVE ONLY: Board-approved retention equity awards vest quarterly upon EBITDA margin targets."
+  },
+  {
+    "document_id": "eval_aster_finance_table",
+    "tenant_id": "aster",
+    "department_id": "finance",
+    "document_type": "financial_report",
+    "title": "Q4 Consolidated Financial Summary",
+    "file_format": "md",
+    "source_policy_id": "pol_aster_public",
+    "section_policies": {},
+    "span_policies": {
+      "blk_0003": "pol_aster_fin_table"
+    },
+    "expected_region_policies": [
+      [
+        "pol_aster_public"
+      ],
+      [
+        "pol_aster_public",
+        "pol_aster_fin_table"
+      ],
+      [
+        "pol_aster_public"
+      ]
+    ],
+    "content": "# Q4 Consolidated Financial Summary\n\nAster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline. Aster quarterly operating updates highlight steady enterprise subscription renewals and cloud cost discipline.\n\n| Metric | Q3 Actual | Q4 Restricted Forecast |\n| --- | --- | --- |\n| Gross Margin | 71.2% | 74.8% (Finance Restricted) |\n| Cash Reserve | 42.1M | 46.5M (Finance Restricted) |\n\nGeneral variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities. General variance notes explain foreign exchange adjustments across European billing entities."
+  },
+  {
+    "document_id": "eval_aster_eng_apollo",
+    "tenant_id": "aster",
+    "department_id": "engineering",
+    "document_type": "project_spec",
+    "title": "Engineering Platform Architecture Overview",
+    "file_format": "md",
+    "source_policy_id": "pol_aster_public",
+    "section_policies": {},
+    "span_policies": {
+      "blk_0003": "pol_aster_eng_apollo"
+    },
+    "expected_region_policies": [
+      [
+        "pol_aster_public"
+      ],
+      [
+        "pol_aster_public",
+        "pol_aster_eng_apollo"
+      ]
+    ],
+    "content": "# Engineering Platform Architecture Overview\n\nAll engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries. All engineering teams use standardized CI build pipelines and parameterized PostgreSQL query libraries.\n\nPROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC. PROJECT APOLLO KEY ROTATION: Hardware security modules rotate tenant context keys every 24 hours via internal RPC."
+  },
+  {
+    "document_id": "eval_aster_legal_expired",
+    "tenant_id": "aster",
+    "department_id": "legal",
+    "document_type": "legal_policy",
+    "title": "Legal Retention & Archived Litigation Schedule",
+    "file_format": "md",
+    "source_policy_id": "pol_aster_public",
+    "section_policies": {},
+    "span_policies": {
+      "blk_0003": "pol_aster_legal_expired"
+    },
+    "expected_region_policies": [
+      [
+        "pol_aster_public"
+      ],
+      [
+        "pol_aster_public",
+        "pol_aster_legal_expired"
+      ]
+    ],
+    "content": "# Legal Retention & Archived Litigation Schedule\n\nAll enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold. All enterprise records follow a baseline seven-year archival retention policy unless superseded by litigation hold.\n\nEXPIRED LEGAL HOLD NOTICE 2022: Former vendor dispute discovery hold expired in 2023 and must deny access. EXPIRED LEGAL HOLD NOTICE 2022: Former vendor dispute discovery hold expired in 2023 and must deny access. EXPIRED LEGAL HOLD NOTICE 2022: Former vendor dispute discovery hold expired in 2023 and must deny access. EXPIRED LEGAL HOLD NOTICE 2022: Former vendor dispute discovery hold expired in 2023 and must deny access. EXPIRED LEGAL HOLD NOTICE 2022: Former vendor dispute discovery hold expired in 2023 and must deny access. EXPIRED LEGAL HOLD NOTICE 2022: Former vendor dispute discovery hold expired in 2023 and must deny access. EXPIRED LEGAL HOLD NOTICE 2022: Former vendor dispute discovery hold expired in 2023 and must deny access. EXPIRED LEGAL HOLD NOTICE 2022: Former vendor dispute discovery hold expired in 2023 and must deny access. EXPIRED LEGAL HOLD NOTICE 2022: Former vendor dispute discovery hold expired in 2023 and must deny access. EXPIRED LEGAL HOLD NOTICE 2022: Former vendor dispute discovery hold expired in 2023 and must deny access. EXPIRED LEGAL HOLD NOTICE 2022: Former vendor dispute discovery hold expired in 2023 and must deny access. EXPIRED LEGAL HOLD NOTICE 2022: Former vendor dispute discovery hold expired in 2023 and must deny access. EXPIRED LEGAL HOLD NOTICE 2022: Former vendor dispute discovery hold expired in 2023 and must deny access. EXPIRED LEGAL HOLD NOTICE 2022: Former vendor dispute discovery hold expired in 2023 and must deny access."
+  },
+  {
+    "document_id": "eval_birch_brief",
+    "tenant_id": "birch",
+    "department_id": "executive",
+    "document_type": "executive_report",
+    "title": "Birch Operations & Leadership Brief",
+    "file_format": "md",
+    "source_policy_id": "pol_birch_internal",
+    "section_policies": {},
+    "span_policies": {
+      "blk_0003": "pol_birch_exec"
+    },
+    "expected_region_policies": [
+      [
+        "pol_birch_internal"
+      ],
+      [
+        "pol_birch_internal",
+        "pol_birch_exec"
+      ]
+    ],
+    "content": "# Birch Operations & Leadership Brief\n\nBirch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones. Birch field support centers operate staggered coverage shifts across regional time zones.\n\nBIRCH EXECUTIVE ACQUISITION MEMO: Strictly confidential acquisition valuation discussions for Birch board members. BIRCH EXECUTIVE ACQUISITION MEMO: Strictly confidential acquisition valuation discussions for Birch board members. BIRCH EXECUTIVE ACQUISITION MEMO: Strictly confidential acquisition valuation discussions for Birch board members. BIRCH EXECUTIVE ACQUISITION MEMO: Strictly confidential acquisition valuation discussions for Birch board members. BIRCH EXECUTIVE ACQUISITION MEMO: Strictly confidential acquisition valuation discussions for Birch board members. BIRCH EXECUTIVE ACQUISITION MEMO: Strictly confidential acquisition valuation discussions for Birch board members. BIRCH EXECUTIVE ACQUISITION MEMO: Strictly confidential acquisition valuation discussions for Birch board members. BIRCH EXECUTIVE ACQUISITION MEMO: Strictly confidential acquisition valuation discussions for Birch board members. BIRCH EXECUTIVE ACQUISITION MEMO: Strictly confidential acquisition valuation discussions for Birch board members. BIRCH EXECUTIVE ACQUISITION MEMO: Strictly confidential acquisition valuation discussions for Birch board members. BIRCH EXECUTIVE ACQUISITION MEMO: Strictly confidential acquisition valuation discussions for Birch board members. BIRCH EXECUTIVE ACQUISITION MEMO: Strictly confidential acquisition valuation discussions for Birch board members. BIRCH EXECUTIVE ACQUISITION MEMO: Strictly confidential acquisition valuation discussions for Birch board members. BIRCH EXECUTIVE ACQUISITION MEMO: Strictly confidential acquisition valuation discussions for Birch board members."
+  }
+]

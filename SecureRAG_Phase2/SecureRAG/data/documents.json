@@ -1,0 +1,212 @@
+[
+  {
+    "id": "aster-hr-01",
+    "tenant_id": "aster",
+    "title": "Hr Leave Requests Guide",
+    "source_policy_id": "aster-hr-general",
+    "active": true
+  },
+  {
+    "id": "aster-hr-02",
+    "tenant_id": "aster",
+    "title": "Hr Benefit Allocation Guide",
+    "source_policy_id": "aster-hr-general",
+    "active": true
+  },
+  {
+    "id": "aster-hr-public",
+    "tenant_id": "aster",
+    "title": "Hr Staff Orientation",
+    "source_policy_id": "aster-hr-general",
+    "active": true
+  },
+  {
+    "id": "aster-finance-01",
+    "tenant_id": "aster",
+    "title": "Finance Expense Reimbursement Guide",
+    "source_policy_id": "aster-finance-general",
+    "active": true
+  },
+  {
+    "id": "aster-finance-02",
+    "tenant_id": "aster",
+    "title": "Finance Quarterly Forecast Guide",
+    "source_policy_id": "aster-finance-general",
+    "active": true
+  },
+  {
+    "id": "aster-finance-public",
+    "tenant_id": "aster",
+    "title": "Finance Staff Orientation",
+    "source_policy_id": "aster-finance-general",
+    "active": true
+  },
+  {
+    "id": "aster-engineering-01",
+    "tenant_id": "aster",
+    "title": "Engineering Release Schedule Guide",
+    "source_policy_id": "aster-engineering-general",
+    "active": true
+  },
+  {
+    "id": "aster-engineering-02",
+    "tenant_id": "aster",
+    "title": "Engineering Service Architecture Guide",
+    "source_policy_id": "aster-engineering-general",
+    "active": true
+  },
+  {
+    "id": "aster-engineering-public",
+    "tenant_id": "aster",
+    "title": "Engineering Staff Orientation",
+    "source_policy_id": "aster-engineering-general",
+    "active": true
+  },
+  {
+    "id": "aster-sales-01",
+    "tenant_id": "aster",
+    "title": "Sales Customer Onboarding Guide",
+    "source_policy_id": "aster-sales-general",
+    "active": true
+  },
+  {
+    "id": "aster-sales-02",
+    "tenant_id": "aster",
+    "title": "Sales Contract Pricing Guide",
+    "source_policy_id": "aster-sales-general",
+    "active": true
+  },
+  {
+    "id": "aster-sales-public",
+    "tenant_id": "aster",
+    "title": "Sales Staff Orientation",
+    "source_policy_id": "aster-sales-general",
+    "active": true
+  },
+  {
+    "id": "aster-management-01",
+    "tenant_id": "aster",
+    "title": "Management Business Planning Guide",
+    "source_policy_id": "aster-management-general",
+    "active": true
+  },
+  {
+    "id": "aster-management-02",
+    "tenant_id": "aster",
+    "title": "Management Expansion Strategy Guide",
+    "source_policy_id": "aster-management-general",
+    "active": true
+  },
+  {
+    "id": "aster-management-public",
+    "tenant_id": "aster",
+    "title": "Management Staff Orientation",
+    "source_policy_id": "aster-management-general",
+    "active": true
+  },
+  {
+    "id": "birch-hr-01",
+    "tenant_id": "birch",
+    "title": "Hr Leave Requests Guide",
+    "source_policy_id": "birch-hr-general",
+    "active": true
+  },
+  {
+    "id": "birch-hr-02",
+    "tenant_id": "birch",
+    "title": "Hr Benefit Allocation Guide",
+    "source_policy_id": "birch-hr-general",
+    "active": true
+  },
+  {
+    "id": "birch-hr-public",
+    "tenant_id": "birch",
+    "title": "Hr Staff Orientation",
+    "source_policy_id": "birch-hr-general",
+    "active": true
+  },
+  {
+    "id": "birch-finance-01",
+    "tenant_id": "birch",
+    "title": "Finance Expense Reimbursement Guide",
+    "source_policy_id": "birch-finance-general",
+    "active": true
+  },
+  {
+    "id": "birch-finance-02",
+    "tenant_id": "birch",
+    "title": "Finance Quarterly Forecast Guide",
+    "source_policy_id": "birch-finance-general",
+    "active": true
+  },
+  {
+    "id": "birch-finance-public",
+    "tenant_id": "birch",
+    "title": "Finance Staff Orientation",
+    "source_policy_id": "birch-finance-general",
+    "active": true
+  },
+  {
+    "id": "birch-engineering-01",
+    "tenant_id": "birch",
+    "title": "Engineering Release Schedule Guide",
+    "source_policy_id": "birch-engineering-general",
+    "active": true
+  },
+  {
+    "id": "birch-engineering-02",
+    "tenant_id": "birch",
+    "title": "Engineering Service Architecture Guide",
+    "source_policy_id": "birch-engineering-general",
+    "active": true
+  },
+  {
+    "id": "birch-engineering-public",
+    "tenant_id": "birch",
+    "title": "Engineering Staff Orientation",
+    "source_policy_id": "birch-engineering-general",
+    "active": true
+  },
+  {
+    "id": "birch-sales-01",
+    "tenant_id": "birch",
+    "title": "Sales Customer Onboarding Guide",
+    "source_policy_id": "birch-sales-general",
+    "active": true
+  },
+  {
+    "id": "birch-sales-02",
+    "tenant_id": "birch",
+    "title": "Sales Contract Pricing Guide",
+    "source_policy_id": "birch-sales-general",
+    "active": true
+  },
+  {
+    "id": "birch-sales-public",
+    "tenant_id": "birch",
+    "title": "Sales Staff Orientation",
+    "source_policy_id": "birch-sales-general",
+    "active": true
+  },
+  {
+    "id": "birch-management-01",
+    "tenant_id": "birch",
+    "title": "Management Business Planning Guide",
+    "source_policy_id": "birch-management-general",
+    "active": true
+  },
+  {
+    "id": "birch-management-02",
+    "tenant_id": "birch",
+    "title": "Management Expansion Strategy Guide",
+    "source_policy_id": "birch-management-general",
+    "active": true
+  },
+  {
+    "id": "birch-management-public",
+    "tenant_id": "birch",
+    "title": "Management Staff Orientation",
+    "source_policy_id": "birch-management-general",
+    "active": true
+  }
+]

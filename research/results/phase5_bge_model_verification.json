@@ -1,0 +1,51 @@
+{
+  "model": {
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "requested_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "resolved_snapshot_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "dimensions": 384,
+    "max_seq_length": 512,
+    "device": "cpu",
+    "normalize_embeddings": true,
+    "local_files_only": true,
+    "query_instruction_enabled": true
+  },
+  "dependencies": {
+    "sentence-transformers": "3.0.1",
+    "transformers": "4.57.6",
+    "torch": "2.10.0",
+    "huggingface-hub": "0.36.2"
+  },
+  "environment": {
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
+  },
+  "metrics": {
+    "model_load_seconds": 36.126,
+    "single_query_latency_ms": 63.7,
+    "batch_4_seconds": 0.0835,
+    "batch_64_seconds": 0.6242,
+    "throughput_chunks_per_sec": 102.53,
+    "rss_before_load_mb": 22.38,
+    "rss_after_load_mb": 439.79,
+    "rss_end_mb": 555.88,
+    "rss_model_delta_mb": 417.41
+  },
+  "numerical_checks": {
+    "dimensions": 384,
+    "all_finite": true,
+    "max_l2_norm_error": 5.529324287323334e-08,
+    "max_batch_vs_single_diff": 1.2665987014770508e-07,
+    "max_repeat_diff": 0.0,
+    "over_limit_token_count": 602,
+    "over_limit_rejected_without_silent_truncation": true
+  },
+  "semantic_pairs": {
+    "pto_query_vs_pto_passage": 0.7355,
+    "pto_query_vs_mtls_passage": 0.402,
+    "sec_query_vs_mtls_passage": 0.6696,
+    "sec_query_vs_pto_passage": 0.3385,
+    "related_beats_unrelated": true
+  }
+}

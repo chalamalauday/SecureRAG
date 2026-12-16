@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 33% 98%;
+    --foreground: 215 35% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 35% 12%;
+    --primary: 215 58% 20%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 213 26% 93%;
+    --secondary-foreground: 215 35% 18%;
+    --muted: 214 24% 94%;
+    --muted-foreground: 215 18% 43%;
+    --accent: 175 72% 33%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 24% 86%;
+    --input: 214 24% 86%;
+    --ring: 175 72% 33%;
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 218 39% 9%;
+    --foreground: 210 32% 94%;
+    --card: 218 34% 13%;
+    --card-foreground: 210 32% 94%;
+    --primary: 175 68% 42%;
+    --primary-foreground: 218 42% 8%;
+    --secondary: 217 29% 19%;
+    --secondary-foreground: 210 32% 92%;
+    --muted: 217 27% 17%;
+    --muted-foreground: 215 19% 67%;
+    --accent: 175 68% 42%;
+    --accent-foreground: 218 42% 8%;
+    --destructive: 0 68% 54%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 217 25% 23%;
+    --input: 217 25% 23%;
+    --ring: 175 68% 42%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Enterprise subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.25);
+  border-radius: 9999px;
+}
