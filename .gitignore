@@ -6,8 +6,10 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.hypothesis/
 .coverage
 htmlcov/
+__pypackages__/
 
 # Virtual environments
 .venv/
@@ -27,6 +29,14 @@ venv/
 # Frontend (Phase 10)
 frontend/node_modules/
 frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+frontend/*.tsbuildinfo
+
+# Local editor/tool artifacts
+.vscode/
+.idea/
+.github/
 
 # Research large outputs (keep tracked summary tables if desired)
 research/results/*.png
